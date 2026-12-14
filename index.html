@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nam MC VN — Minecraft Server Chính Thức</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-1:#5b9bd5;
+  --sky-2:#8ec5e8;
+  --dirt:#8b5a2b;
+  --dirt-dark:#5e3a18;
+  --stone:#7d7d7d;
+  --stone-dark:#4a4a4a;
+  --stone-light:#a8a8a8;
+  --grass:#5d9e3a;
+  --grass-light:#7cc94a;
+  --grass-dark:#3c6e22;
+  --diamond:#4aedfc;
+  --diamond-dark:#1fa6b8;
+  --gold:#ffcf3f;
+  --gold-dark:#c98910;
+  --redstone:#e63946;
+  --redstone-dark:#a01f2b;
+  --obsidian:#1a1024;
+  --nether:#2a1220;
+  --dark-bg:#12141c;
+  --panel:#2a2d3a;
+  --panel-dark:#1c1e28;
+  --text:#f4f4f4;
+  --text-dim:#a8b0c0;
+  --px:4px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0e1016;
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ NỀN PIXEL BLOCK ============ */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  z-index:-2;
+  background-image:
+    linear-gradient(rgba(74,237,252,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(74,237,252,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(900px circle at 15% 5%,rgba(93,158,58,.18),transparent 55%),
+    radial-gradient(700px circle at 85% 20%,rgba(74,237,252,.12),transparent 55%),
+    radial-gradient(900px circle at 50% 100%,rgba(139,90,43,.20),transparent 55%);
+  pointer-events:none;
+}
+
+/* ============ NAVBAR ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(26,16,36,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:3px solid #000;
+  box-shadow:0 4px 0 rgba(0,0,0,.5),0 6px 30px rgba(0,0,0,.6);
+  padding:10px 0;
+  transition:padding .3s;
+}
+.nav.scrolled{padding:7px 0}
+.nav-inner{
+  max-width:1260px;margin:0 auto;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  text-decoration:none;color:var(--text);
+}
+.brand-logo{
+  width:46px;height:46px;object-fit:contain;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.6));
+}
+.brand-text{
+  font-family:'Press Start 2P',monospace;
+  font-size:.72rem;line-height:1.3;letter-spacing:.5px;
+  text-shadow:2px 2px 0 #000;
+}
+.brand-text .g{color:var(--grass-light)}
+.brand-text .d{color:var(--diamond)}
+
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  font-family:'Press Start 2P',monospace;
+  font-size:.58rem;
+  color:var(--text-dim);
+  text-decoration:none;
+  padding:9px 12px;
+  border-radius:4px;
+  transition:all .15s;
+  text-shadow:1px 1px 0 #000;
+  letter-spacing:.3px;
+}
+.nav-links a:hover{
+  color:var(--gold);
+  background:rgba(255,207,63,.08);
+}
+.nav-cta{
+  background:linear-gradient(180deg,var(--grass-light),var(--grass));
+  color:#0e1016 !important;
+  border:2px solid #000;
+  box-shadow:
+    inset -2px -3px 0 rgba(0,0,0,.35),
+    inset 2px 2px 0 rgba(255,255,255,.35),
+    0 4px 0 #1c3d0e;
+  padding:10px 15px !important;
+  border-radius:4px !important;
+  font-weight:700;
+  text-shadow:0 1px 0 rgba(255,255,255,.3) !important;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:transform .1s,box-shadow .1s !important;
+}
+.nav-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:
+    inset -2px -3px 0 rgba(0,0,0,.35),
+    inset 2px 2px 0 rgba(255,255,255,.35),
+    0 6px 0 #1c3d0e;
+  background:linear-gradient(180deg,#8ad856,var(--grass-light)) !important;
+}
+.nav-cta:active{transform:translateY(2px);box-shadow:inset -2px -3px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35),0 2px 0 #1c3d0e}
+.nav-cta svg{width:11px;height:11px}
+@media(max-width:920px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:130px 22px 70px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,207,63,.10),transparent 60%),
+    linear-gradient(180deg,#0e1016 0%,#12141c 100%);
+}
+/* Mây pixel trôi */
+.hero .cloud{
+  position:absolute;
+  background:rgba(255,255,255,.9);
+  image-rendering:pixelated;
+  box-shadow:4px 4px 0 rgba(0,0,0,.15);
+  pointer-events:none;
+  animation:cloudMove linear infinite;
+}
+.hero .cloud::before,
+.hero .cloud::after{
+  content:"";position:absolute;background:inherit;
+}
+@keyframes cloudMove{
+  from{transform:translateX(-160px)}
+  to{transform:translateX(calc(100vw + 160px))}
+}
+.c1{width:90px;height:20px;top:12%;left:-100px;animation-duration:44s}
+.c2{width:60px;height:14px;top:22%;left:-80px;animation-duration:58s;opacity:.7}
+.c3{width:120px;height:24px;top:8%;left:-120px;animation-duration:68s;opacity:.85}
+.c4{width:50px;height:12px;top:32%;left:-60px;animation-duration:50s;opacity:.55}
+
+/* Sao pixel */
+.sparkle{
+  position:absolute;
+  width:4px;height:4px;
+  background:var(--gold);
+  box-shadow:0 0 8px var(--gold),0 0 14px rgba(255,207,63,.5);
+  animation:sparkle 3s infinite;
+  pointer-events:none;
+}
+.sparkle.cy{background:var(--diamond);box-shadow:0 0 8px var(--diamond)}
+.sparkle.gr{background:var(--grass-light);box-shadow:0 0 8px var(--grass-light)}
+@keyframes sparkle{
+  0%,100%{opacity:0;transform:scale(.5)}
+  50%{opacity:1;transform:scale(1.4)}
+}
+
+.hero-content{
+  max-width:940px;text-align:center;position:relative;z-index:2;
+}
+.hero-logo{
+  width:clamp(180px,26vw,260px);
+  height:auto;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 8px 0 rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(74,237,252,.35));
+  margin-bottom:22px;
+  animation:logoFloat 4s ease-in-out infinite;
+}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.hero-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 16px;
+  background:rgba(74,237,252,.10);
+  border:2px solid var(--diamond-dark);
+  border-radius:4px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.56rem;
+  color:var(--diamond);
+  margin-bottom:28px;
+  text-shadow:1px 1px 0 #000;
+  box-shadow:
+    inset -2px -2px 0 rgba(0,0,0,.3),
+    inset 2px 2px 0 rgba(255,255,255,.1),
+    0 3px 0 rgba(0,0,0,.5);
+  letter-spacing:.5px;
+}
+.hero-pill .dot{
+  width:10px;height:10px;
+  background:var(--grass-light);
+  border:2px solid #000;
+  box-shadow:0 0 12px var(--grass-light);
+  animation:dotBlink 1.5s infinite;
+}
+@keyframes dotBlink{50%{opacity:.3}}
+
+.hero h1{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(1.6rem,5.5vw,3.4rem);
+  line-height:1.25;
+  letter-spacing:-.02em;
+  margin-bottom:22px;
+  text-shadow:5px 5px 0 #000,0 0 40px rgba(255,207,63,.3);
+}
+.hero h1 .grad{
+  background:linear-gradient(180deg,#fff4c2 0%,var(--gold) 45%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(4px 4px 0 #000);
+}
+.hero h1 .cy{
+  color:var(--diamond);
+  text-shadow:4px 4px 0 #0a4a52,0 0 30px rgba(74,237,252,.5);
+}
+.hero-lead{
+  font-size:clamp(.98rem,1.5vw,1.1rem);
+  color:var(--text-dim);
+  max-width:620px;margin:0 auto 34px;
+}
+.hero-actions{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;
+}
+
+/* Nút Minecraft */
+.mc-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 24px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.62rem;
+  text-decoration:none;cursor:pointer;
+  border:3px solid #000;
+  border-radius:4px;
+  transition:transform .08s,box-shadow .08s;
+  text-shadow:2px 2px 0 rgba(0,0,0,.5);
+  letter-spacing:.3px;
+  position:relative;
+  white-space:nowrap;
+}
+.mc-btn svg{width:16px;height:16px}
+.mc-btn-primary{
+  background:linear-gradient(180deg,var(--grass-light) 0%,var(--grass) 100%);
+  color:#0e1016;
+  text-shadow:1px 1px 0 rgba(255,255,255,.3);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.32),
+    inset 3px 3px 0 rgba(255,255,255,.4),
+    0 6px 0 #1c3d0e,
+    0 8px 20px rgba(0,0,0,.5);
+}
+.mc-btn-primary:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#9ae864 0%,var(--grass-light) 100%);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.32),
+    inset 3px 3px 0 rgba(255,255,255,.45),
+    0 8px 0 #1c3d0e,
+    0 10px 24px rgba(0,0,0,.5);
+}
+.mc-btn-primary:active{
+  transform:translateY(3px);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.32),
+    inset 3px 3px 0 rgba(255,255,255,.4),
+    0 3px 0 #1c3d0e;
+}
+.mc-btn-ghost{
+  background:linear-gradient(180deg,#3a3f52 0%,#2a2d3a 100%);
+  color:var(--text);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.4),
+    inset 3px 3px 0 rgba(255,255,255,.12),
+    0 6px 0 #12141c,
+    0 8px 20px rgba(0,0,0,.5);
+}
+.mc-btn-ghost:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#4a5068 0%,#3a3f52 100%);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.4),
+    inset 3px 3px 0 rgba(255,255,255,.16),
+    0 8px 0 #12141c,
+    0 10px 24px rgba(0,0,0,.5);
+}
+.mc-btn-ghost:active{transform:translateY(3px);box-shadow:inset -3px -4px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.12),0 3px 0 #12141c}
+.mc-btn-gold{
+  background:linear-gradient(180deg,#ffe08a 0%,var(--gold) 100%);
+  color:#3a2500;
+  text-shadow:1px 1px 0 rgba(255,255,255,.4);
+  box-shadow:
+    inset -3px -4px 0 rgba(120,80,0,.4),
+    inset 3px 3px 0 rgba(255,255,255,.5),
+    0 6px 0 var(--gold-dark),
+    0 8px 20px rgba(0,0,0,.5);
+}
+.mc-btn-gold:hover{transform:translateY(-2px);box-shadow:inset -3px -4px 0 rgba(120,80,0,.4),inset 3px 3px 0 rgba(255,255,255,.55),0 8px 0 var(--gold-dark),0 10px 24px rgba(0,0,0,.5)}
+.mc-btn-gold:active{transform:translateY(3px);box-shadow:inset -3px -4px 0 rgba(120,80,0,.4),inset 3px 3px 0 rgba(255,255,255,.5),0 3px 0 var(--gold-dark)}
+
+/* Hàng thẻ server nổi bật */
+.hero-cards{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  max-width:820px;margin:0 auto;
+}
+.hc{
+  background:linear-gradient(180deg,#3a3f52 0%,#252833 100%);
+  border:3px solid #000;
+  border-radius:4px;
+  padding:16px 10px;
+  position:relative;
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.35),
+    inset 3px 3px 0 rgba(255,255,255,.14),
+    0 5px 0 #0e1016,
+    0 8px 22px rgba(0,0,0,.5);
+  transition:transform .15s;
+  overflow:hidden;
+}
+.hc::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25));
+  pointer-events:none;
+}
+.hc:hover{transform:translateY(-4px)}
+.hc .ico{
+  width:34px;height:34px;margin:0 auto 8px;
+  color:var(--gold);
+  display:grid;place-items:center;
+}
+.hc .ico svg{width:100%;height:100%}
+.hc .num{
+  font-family:'Press Start 2P',monospace;
+  font-size:1.15rem;
+  color:var(--diamond);
+  text-shadow:2px 2px 0 #000,0 0 16px rgba(74,237,252,.5);
+  line-height:1.2;
+  margin-bottom:5px;
+}
+.hc .lbl{
+  font-family:'VT323',monospace;
+  font-size:1.05rem;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+@media(max-width:680px){.hero-cards{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ SECTION BASE ============ */
+.section{position:relative;padding:100px 22px;z-index:2}
+.section-inner{max-width:1260px;margin:0 auto}
+.section-head{margin-bottom:56px;max-width:760px}
+.section-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.56rem;
+  color:var(--grass-light);
+  letter-spacing:.8px;
+  margin-bottom:16px;
+  text-shadow:2px 2px 0 #000;
+}
+.section-tag::before{
+  content:"";width:14px;height:14px;
+  background:var(--grass-light);
+  border:2px solid #000;
+  box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.3);
+}
+.section-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(1.2rem,3.4vw,2.1rem);
+  line-height:1.3;
+  letter-spacing:-.01em;
+  margin-bottom:16px;
+  text-shadow:4px 4px 0 #000;
+}
+.section-title .grad{
+  background:linear-gradient(180deg,#fff4c2 0%,var(--gold) 55%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.section-desc{color:var(--text-dim);font-size:1rem;max-width:640px}
+.section-desc b{color:var(--gold);font-weight:700}
+
+/* ============ SERVER INFO ============ */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:820px){.info-grid{grid-template-columns:1fr}}
+
+.info-card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05) 0%,transparent 30%),
+    linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  padding:26px;
+  position:relative;
+  box-shadow:
+    inset -4px -5px 0 rgba(0,0,0,.35),
+    inset 4px 4px 0 rgba(255,255,255,.1),
+    0 6px 0 #0e1016,
+    0 10px 28px rgba(0,0,0,.5);
+  transition:transform .2s;
+  overflow:hidden;
+}
+.info-card::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:14px 14px;
+  opacity:.6;pointer-events:none;
+}
+.info-card:hover{transform:translateY(-3px)}
+.info-card > *{position:relative;z-index:1}
+
+.info-icon{
+  width:52px;height:52px;
+  border:3px solid #000;
+  border-radius:6px;
+  background:linear-gradient(180deg,#4a5068 0%,#2a2d3a 100%);
+  box-shadow:
+    inset -3px -3px 0 rgba(0,0,0,.4),
+    inset 3px 3px 0 rgba(255,255,255,.14),
+    0 3px 0 #12141c;
+  display:grid;place-items:center;
+  margin-bottom:18px;
+  color:var(--gold);
+}
+.info-icon svg{width:28px;height:28px}
+
+.info-label{
+  font-family:'Press Start 2P',monospace;
+  font-size:.52rem;
+  color:var(--text-dim);
+  letter-spacing:.6px;
+  margin-bottom:10px;
+  text-shadow:1px 1px 0 #000;
+}
+.info-value{
+  font-family:'Press Start 2P',monospace;
+  font-size:1.05rem;
+  color:var(--diamond);
+  text-shadow:2px 2px 0 #000,0 0 18px rgba(74,237,252,.35);
+  word-break:break-all;
+  line-height:1.4;
+}
+.info-value.mono{font-size:.92rem;letter-spacing:.5px}
+.info-note{font-family:'VT323',monospace;font-size:1.05rem;color:var(--text-dim);margin-top:8px}
+
+.info-copy{
+  position:absolute;top:16px;right:16px;
+  width:38px;height:38px;
+  border:2px solid #000;
+  border-radius:4px;
+  background:linear-gradient(180deg,#4a5068 0%,#2a2d3a 100%);
+  color:var(--text-dim);
+  cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:inset -2px -2px 0 rgba(0,0,0,.4),inset 2px 2px 0 rgba(255,255,255,.14),0 3px 0 #12141c;
+  transition:all .15s;
+  z-index:2;
+}
+.info-copy:hover{
+  color:var(--gold);
+  background:linear-gradient(180deg,#5a6078 0%,#3a3f52 100%);
+  transform:translateY(-1px);
+}
+.info-copy:active{transform:translateY(2px);box-shadow:inset -2px -2px 0 rgba(0,0,0,.4),inset 2px 2px 0 rgba(255,255,255,.14),0 1px 0 #12141c}
+.info-copy svg{width:16px;height:16px}
+.info-copy.copied{background:linear-gradient(180deg,#6dd94f,var(--grass));color:#0e1016;border-color:#000}
+
+/* ============ SCHEDULE ============ */
+.schedule-status{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;padding:28px 32px;
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  margin-bottom:24px;
+  box-shadow:
+    inset -4px -5px 0 rgba(0,0,0,.35),
+    inset 4px 4px 0 rgba(255,255,255,.1),
+    0 6px 0 #0e1016,
+    0 10px 28px rgba(0,0,0,.5);
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+  transition:all .3s;
+}
+.schedule-status::before{
+  content:"";position:absolute;inset:0;
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.schedule-status.open::before{
+  background:radial-gradient(500px circle at 20% 50%,rgba(124,201,74,.20),transparent 60%);
+  opacity:1;
+}
+.schedule-status.closed::before{
+  background:radial-gradient(500px circle at 20% 50%,rgba(230,57,70,.18),transparent 60%);
+  opacity:1;
+}
+.schedule-status > *{position:relative;z-index:1}
+
+.status-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:10px 16px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.62rem;
+  border:3px solid #000;
+  border-radius:4px;
+  margin-bottom:12px;
+  text-shadow:1px 1px 0 #000;
+  letter-spacing:.5px;
+}
+.status-badge.open{
+  background:linear-gradient(180deg,#6dd94f,var(--grass));
+  color:#0e1016;
+  text-shadow:1px 1px 0 rgba(255,255,255,.3);
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35),0 4px 0 #1c3d0e;
+}
+.status-badge.closed{
+  background:linear-gradient(180deg,#ff5a67,var(--redstone));
+  color:#fff;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.25),0 4px 0 var(--redstone-dark);
+}
+.status-badge .pulse-dot{
+  width:10px;height:10px;
+  background:currentColor;
+  border:2px solid #000;
+  animation:dotBlink 1.2s infinite;
+}
+.status-info{font-family:'VT323',monospace;font-size:1.2rem;color:var(--text-dim);max-width:520px;line-height:1.3}
+.status-info b{color:var(--gold);font-weight:700}
+
+.status-time-box{text-align:right}
+.status-time-label{
+  font-family:'Press Start 2P',monospace;
+  font-size:.48rem;
+  color:var(--text-dim);
+  letter-spacing:.6px;
+  margin-bottom:8px;
+}
+.status-time{
+  font-family:'Press Start 2P',monospace;
+  font-size:1.35rem;
+  color:var(--diamond);
+  text-shadow:2px 2px 0 #000,0 0 16px rgba(74,237,252,.5);
+  line-height:1;
+}
+.schedule-status.closed .status-time{color:var(--redstone)}
+@media(max-width:600px){.schedule-status{padding:22px}.status-time-box{text-align:left}}
+
+/* Day grid */
+.schedule-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:26px}
+@media(max-width:900px){.schedule-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.schedule-grid{grid-template-columns:repeat(2,1fr)}}
+
+.day-card{
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  padding:18px 8px 14px;
+  text-align:center;
+  position:relative;
+  box-shadow:
+    inset -3px -3px 0 rgba(0,0,0,.35),
+    inset 3px 3px 0 rgba(255,255,255,.1),
+    0 4px 0 #0e1016;
+  transition:transform .2s;
+}
+.day-card:hover{transform:translateY(-3px)}
+.day-card.closed{opacity:.55}
+.day-card.today{
+  background:linear-gradient(180deg,#4a7c2e 0%,#2f5a1c 100%);
+  box-shadow:
+    inset -3px -3px 0 rgba(0,0,0,.35),
+    inset 3px 3px 0 rgba(255,255,255,.2),
+    0 4px 0 #1c3d0e,
+    0 0 20px rgba(124,201,74,.5);
+}
+.day-card.today::before{
+  content:"HÔM NAY";
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  font-family:'Press Start 2P',monospace;
+  font-size:.42rem;
+  background:var(--gold);
+  color:#3a2500;
+  border:2px solid #000;
+  padding:3px 7px;
+  border-radius:3px;
+  white-space:nowrap;
+  box-shadow:0 2px 0 var(--gold-dark);
+}
+.day-name{
+  font-family:'Press Start 2P',monospace;
+  font-size:.7rem;
+  margin-bottom:10px;
+  text-shadow:2px 2px 0 #000;
+}
+.day-card.closed .day-name{color:var(--text-dim)}
+.day-bar{
+  height:8px;background:#0e1016;
+  border:2px solid #000;
+  border-radius:2px;
+  position:relative;overflow:hidden;
+  margin-bottom:9px;
+}
+.day-bar-fill{
+  position:absolute;top:0;bottom:0;
+  left:20.83%;right:4.17%;
+  background:linear-gradient(90deg,var(--grass-light),var(--grass));
+  box-shadow:0 0 8px rgba(124,201,74,.6);
+}
+.day-card.closed .day-bar-fill{display:none}
+.day-time{
+  font-family:'VT323',monospace;
+  font-size:1.02rem;
+  color:var(--grass-light);
+  letter-spacing:.5px;
+}
+.day-card.closed .day-time{color:var(--redstone)}
+
+/* Legend */
+.schedule-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.schedule-info{grid-template-columns:1fr}}
+.schedule-info-item{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 20px;
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.1),0 4px 0 #0e1016;
+}
+.schedule-info-item svg{width:26px;height:26px;color:var(--diamond);flex-shrink:0}
+.schedule-info-item b{
+  font-family:'Press Start 2P',monospace;
+  font-size:.56rem;
+  color:var(--gold);
+  display:block;margin-bottom:6px;
+  text-shadow:1px 1px 0 #000;
+}
+.schedule-info-item small{font-family:'VT323',monospace;font-size:1rem;color:var(--text-dim)}
+
+/* ============ FEATURES ============ */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.features{grid-template-columns:1fr}}
+.feature{
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  padding:24px;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.1),0 5px 0 #0e1016;
+  transition:transform .2s;
+  position:relative;overflow:hidden;
+}
+.feature::after{
+  content:"";position:absolute;
+  top:0;right:0;width:24px;height:24px;
+  background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.08) 50%);
+  pointer-events:none;
+}
+.feature:hover{transform:translateY(-4px)}
+.feature-icon{
+  width:48px;height:48px;
+  border:3px solid #000;
+  border-radius:6px;
+  background:linear-gradient(180deg,#4a5068 0%,#2a2d3a 100%);
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.14),0 3px 0 #12141c;
+  display:grid;place-items:center;
+  margin-bottom:16px;
+  color:var(--gold);
+}
+.feature-icon svg{width:24px;height:24px}
+.feature h3{
+  font-family:'Press Start 2P',monospace;
+  font-size:.68rem;
+  color:var(--gold);
+  margin-bottom:10px;
+  text-shadow:2px 2px 0 #000;
+  line-height:1.5;
+}
+.feature p{font-family:'VT323',monospace;font-size:1.08rem;color:var(--text-dim);line-height:1.35}
+
+/* ============ JOIN STEPS ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1024px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.step{
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  padding:24px 20px;
+  position:relative;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.1),0 5px 0 #0e1016;
+  transition:transform .2s;
+}
+.step:hover{transform:translateY(-4px)}
+.step-num{
+  font-family:'Press Start 2P',monospace;
+  font-size:1.7rem;
+  color:transparent;
+  -webkit-text-stroke:2px var(--diamond);
+  text-shadow:0 0 12px rgba(74,237,252,.35);
+  line-height:1;margin-bottom:14px;
+}
+.step h4{
+  font-family:'Press Start 2P',monospace;
+  font-size:.64rem;
+  color:var(--gold);
+  margin-bottom:10px;
+  text-shadow:2px 2px 0 #000;
+  line-height:1.4;
+}
+.step p{font-family:'VT323',monospace;font-size:1.05rem;color:var(--text-dim);line-height:1.35}
+.step code{
+  font-family:'Press Start 2P',monospace;
+  background:rgba(74,237,252,.15);
+  color:var(--diamond);
+  padding:3px 6px;
+  border:2px solid var(--diamond-dark);
+  border-radius:3px;
+  font-size:.58em;
+  display:inline-block;
+  margin:2px 0;
+  text-shadow:0 0 8px rgba(74,237,252,.4);
+}
+
+/* ============ CONNECT BANNER ============ */
+.connect-banner{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.06) 0%,transparent 30%),
+    linear-gradient(180deg,#4a7c2e 0%,#2f5a1c 100%);
+  border:3px solid #000;
+  border-radius:8px;
+  padding:38px 34px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:28px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+  box-shadow:
+    inset -5px -6px 0 rgba(0,0,0,.3),
+    inset 5px 5px 0 rgba(255,255,255,.15),
+    0 8px 0 #1c3d0e,
+    0 14px 34px rgba(0,0,0,.55);
+  margin-top:52px;
+}
+.connect-banner::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,.1) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.1) 1px,transparent 1px);
+  background-size:16px 16px;
+  pointer-events:none;
+}
+.connect-banner > *{position:relative;z-index:1}
+.connect-left h3{
+  font-family:'Press Start 2P',monospace;
+  font-size:1.15rem;
+  color:#fff;
+  text-shadow:3px 3px 0 rgba(0,0,0,.5);
+  margin-bottom:10px;
+  line-height:1.4;
+}
+.connect-left p{font-family:'VT323',monospace;font-size:1.15rem;color:rgba(255,255,255,.9);max-width:520px;line-height:1.3}
+.connect-right{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ============ FAQ ============ */
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:linear-gradient(180deg,#3a3f52 0%,#22252f 100%);
+  border:3px solid #000;
+  border-radius:6px;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.1),0 4px 0 #0e1016;
+  overflow:hidden;
+  transition:all .2s;
+}
+.faq-item[open]{border-color:var(--gold-dark);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.1),0 4px 0 #0e1016,0 0 22px rgba(255,207,63,.2)}
+.faq-item summary{
+  padding:18px 22px;
+  cursor:pointer;
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.68rem;
+  color:var(--text);
+  transition:color .2s;
+  text-shadow:1px 1px 0 #000;
+  line-height:1.5;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--gold)}
+.faq-plus{
+  width:30px;height:30px;
+  flex-shrink:0;
+  border:2px solid #000;
+  border-radius:4px;
+  background:linear-gradient(180deg,#4a5068 0%,#2a2d3a 100%);
+  display:grid;place-items:center;
+  color:var(--gold);
+  box-shadow:inset -2px -2px 0 rgba(0,0,0,.4),inset 2px 2px 0 rgba(255,255,255,.14);
+  transition:all .3s;
+}
+.faq-plus svg{width:14px;height:14px;transition:transform .3s}
+.faq-item[open] .faq-plus{background:linear-gradient(180deg,var(--gold),var(--gold-dark));color:#3a2500}
+.faq-item[open] .faq-plus svg{transform:rotate(45deg)}
+.faq-body{
+  padding:0 22px 20px;
+  font-family:'VT323',monospace;
+  font-size:1.12rem;
+  color:var(--text-dim);
+  line-height:1.4;
+}
+.faq-body b{color:var(--gold);font-weight:700}
+.faq-body code{
+  font-family:'Press Start 2P',monospace;
+  background:rgba(74,237,252,.15);
+  color:var(--diamond);
+  padding:3px 6px;
+  border:2px solid var(--diamond-dark);
+  border-radius:3px;
+  font-size:.55em;
+  display:inline-block;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  position:relative;z-index:2;
+  border-top:4px solid #000;
+  padding:52px 22px 32px;
+  background:linear-gradient(180deg,#0e1016 0%,#06070a 100%);
+  box-shadow:0 -4px 0 rgba(255,255,255,.05);
+}
+.footer-inner{
+  max-width:1260px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;
+  margin-bottom:38px;
+}
+@media(max-width:820px){.footer-inner{grid-template-columns:1fr;gap:28px}}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-brand img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.6))}
+.footer-brand span{
+  font-family:'Press Start 2P',monospace;
+  font-size:.8rem;
+  text-shadow:2px 2px 0 #000;
+}
+.footer-brand .g{color:var(--grass-light)}
+.footer-brand .d{color:var(--diamond)}
+.footer-col p{font-family:'VT323',monospace;font-size:1.1rem;color:var(--text-dim);line-height:1.4;max-width:340px}
+.footer-col h4{
+  font-family:'Press Start 2P',monospace;
+  font-size:.6rem;
+  color:var(--gold);
+  letter-spacing:.6px;
+  margin-bottom:16px;
+  text-shadow:2px 2px 0 #000;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul a{
+  font-family:'VT323',monospace;
+  font-size:1.12rem;
+  color:var(--text-dim);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-col ul a:hover{color:var(--diamond)}
+.footer-bottom{
+  max-width:1260px;margin:0 auto;
+  padding-top:26px;
+  border-top:2px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;flex-wrap:wrap;
+  font-family:'VT323',monospace;
+  font-size:1.05rem;color:var(--text-dim);
+}
+.footer-bottom strong{color:var(--gold);font-weight:700}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;bottom:26px;left:50%;
+  transform:translateX(-50%) translateY(24px);
+  background:linear-gradient(180deg,var(--grass-light),var(--grass));
+  color:#0e1016;
+  padding:13px 22px;
+  font-family:'Press Start 2P',monospace;
+  font-size:.58rem;
+  border:3px solid #000;
+  border-radius:4px;
+  z-index:1000;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35),0 6px 0 #1c3d0e,0 10px 30px rgba(0,0,0,.5);
+  opacity:0;transition:all .3s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+  text-shadow:1px 1px 0 rgba(255,255,255,.3);
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:600px){
+  .section{padding:80px 18px}
+  .nav-inner{padding:0 16px}
+  .brand-text{font-size:.58rem}
+  .info-card,.schedule-status,.feature,.step{padding:22px 18px}
+  .day-card{padding:16px 6px 12px}
+  .hero-cards{gap:10px}
+  .hc{padding:14px 6px}
+  .hc .num{font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <img src="namlogo.png" alt="Nam MC VN Logo" class="brand-logo" onerror="this.style.display='none'">
+      <div class="brand-text">NAM<span class="g">MC</span><br><span class="d">VIETNAM</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#server">SERVER</a>
+      <a href="#schedule">LỊCH</a>
+      <a href="#features">TÍNH NĂNG</a>
+      <a href="#join">THAM GIA</a>
+      <a href="#faq">FAQ</a>
+      <a href="#join" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        CHƠI NGAY
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+  <div class="sparkle" style="top:18%;left:12%"></div>
+  <div class="sparkle cy" style="top:28%;right:16%;animation-delay:1s"></div>
+  <div class="sparkle gr" style="top:55%;left:8%;animation-delay:2s"></div>
+  <div class="sparkle" style="top:65%;right:12%;animation-delay:1.5s"></div>
+  <div class="sparkle cy" style="top:44%;left:20%;animation-delay:.5s"></div>
+  <div class="sparkle gr" style="top:72%;left:80%;animation-delay:2.5s"></div>
+
+  <div class="hero-content">
+    <img src="namlogo.png" alt="Nam MC VN" class="hero-logo" onerror="this.style.display='none'">
+    <div class="hero-pill">
+      <span class="dot"></span>
+      SERVER ĐANG HOẠT ĐỘNG • T2–T7 • 05:00–23:00
+    </div>
+    <h1>
+      <span class="grad">NAM MC</span><br>
+      <span class="cy">VIETNAM</span>
+    </h1>
+    <p class="hero-lead">
+      Máy chủ Minecraft Java chính thức — hỗ trợ mọi phiên bản, cộng đồng thân thiện và thế giới khối vuông bất tận đang chờ bạn khám phá.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="mc-btn mc-btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        THAM GIA NGAY
+      </a>
+      <a href="#server" class="mc-btn mc-btn-ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+        THÔNG TIN SERVER
+      </a>
+    </div>
+
+    <div class="hero-cards">
+      <div class="hc">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5"/><path d="M3 7l9 5"/>
+          </svg>
+        </div>
+        <div class="num">∞</div>
+        <div class="lbl">Phiên bản</div>
+      </div>
+      <div class="hc">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <div class="num">18H</div>
+        <div class="lbl">Mỗi ngày</div>
+      </div>
+      <div class="hc">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/>
+          </svg>
+        </div>
+        <div class="num">6/7</div>
+        <div class="lbl">Ngày mở</div>
+      </div>
+      <div class="hc">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="num">0Đ</div>
+        <div class="lbl">Miễn phí</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVER INFO ============ -->
+<section class="section" id="server">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">01 — THÔNG TIN KẾT NỐI</div>
+      <h2 class="section-title"><span class="grad">CẤU HÌNH</span> SERVER</h2>
+      <p class="section-desc">Tất cả thông tin bạn cần để kết nối vào <b>Nam MC VN</b>. Nhấn nút sao chép góc phải để lấy nhanh.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <button class="info-copy" data-copy="NamMC_VN1" aria-label="Copy tên mạng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/>
+            <circle cx="7" cy="6.5" r="1"/><circle cx="7" cy="17.5" r="1"/>
+            <circle cx="17" cy="6.5" r="1"/><circle cx="17" cy="17.5" r="1"/>
+          </svg>
+        </div>
+        <div class="info-label">TÊN MẠNG RADMIN</div>
+        <div class="info-value">NamMC_VN1</div>
+        <div class="info-note">Dùng để tham gia mạng ảo</div>
+      </div>
+
+      <div class="info-card reveal">
+        <button class="info-copy" data-copy="12345678" aria-label="Copy mật khẩu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <circle cx="12" cy="16" r="1.5"/><path d="M12 17.5V19"/>
+          </svg>
+        </div>
+        <div class="info-label">MẬT KHẨU MẠNG</div>
+        <div class="info-value mono">12345678</div>
+        <div class="info-note">Mật khẩu Radmin VPN</div>
+      </div>
+
+      <div class="info-card reveal">
+        <button class="info-copy" data-copy="26.23.188.12" aria-label="Copy IP">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+        </div>
+        <div class="info-label">ĐỊA CHỈ IP SERVER</div>
+        <div class="info-value mono">26.23.188.12</div>
+        <div class="info-note">Nhập vào Minecraft Multiplayer</div>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5"/><path d="M3 7l9 5"/>
+          </svg>
+        </div>
+        <div class="info-label">PHIÊN BẢN HỖ TRỢ</div>
+        <div class="info-value">Mọi bản Java</div>
+        <div class="info-note">Tương thích mọi version Minecraft Java Edition</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="section" id="schedule" style="background:rgba(0,0,0,.25);border-top:3px solid #000;border-bottom:3px solid #000;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">02 — LỊCH HOẠT ĐỘNG</div>
+      <h2 class="section-title"><span class="grad">GIỜ MỞ CỬA</span></h2>
+      <p class="section-desc">Server hoạt động từ <b>Thứ 2 đến Thứ 7</b>, mỗi ngày từ <b>05:00 sáng đến 23:00 đêm</b>. Chủ nhật server nghỉ để bảo trì.</p>
+    </div>
+
+    <div class="schedule-status open" id="scheduleStatus">
+      <div>
+        <div class="status-badge open" id="statusBadge">
+          <span class="pulse-dot"></span>
+          <span id="statusText">ĐANG MỞ CỬA</span>
+        </div>
+        <div class="status-info" id="statusInfo">Server đang hoạt động. <b>Đóng cửa lúc 23:00 hôm nay.</b></div>
+      </div>
+      <div class="status-time-box">
+        <div class="status-time-label">GIỜ HIỆN TẠI</div>
+        <div class="status-time" id="liveClock">--:--</div>
+      </div>
+    </div>
+
+    <div class="schedule-grid" id="scheduleGrid">
+      <div class="day-card open" data-day="1">
+        <div class="day-name">T2</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card open" data-day="2">
+        <div class="day-name">T3</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card open" data-day="3">
+        <div class="day-name">T4</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card open" data-day="4">
+        <div class="day-name">T5</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card open" data-day="5">
+        <div class="day-name">T6</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card open" data-day="6">
+        <div class="day-name">T7</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">05:00–23:00</div>
+      </div>
+      <div class="day-card closed" data-day="0">
+        <div class="day-name">CN</div>
+        <div class="day-bar"><div class="day-bar-fill"></div></div>
+        <div class="day-time">Đóng cửa</div>
+      </div>
+    </div>
+
+    <div class="schedule-info reveal">
+      <div class="schedule-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+        </svg>
+        <div>
+          <b>18 TIẾNG MỖI NGÀY</b>
+          <small>Từ 05:00 sáng đến 23:00 đêm</small>
+        </div>
+      </div>
+      <div class="schedule-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/>
+        </svg>
+        <div>
+          <b>6 NGÀY MỖI TUẦN</b>
+          <small>Thứ 2 → Thứ 7</small>
+        </div>
+      </div>
+      <div class="schedule-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <div>
+          <b>CHỦ NHẬT NGHỈ</b>
+          <small>Bảo trì & cập nhật server</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">03 — VÌ SAO CHỌN NAM MC</div>
+      <h2 class="section-title"><span class="grad">TRẢI NGHIỆM</span> ĐẲNG CẤP</h2>
+      <p class="section-desc">Máy chủ được vận hành với tiêu chuẩn cao, mang lại trải nghiệm mượt mà cho mọi game thủ.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+        </div>
+        <h3>HIỆU NĂNG TỐI ƯU</h3>
+        <p>Server chạy trên hạ tầng mạnh, không lag, không văng — trải nghiệm mượt mà suốt ngày đêm.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M17 14a3 3 0 0 1 3 3v4"/></svg>
+        </div>
+        <h3>CỘNG ĐỒNG THÂN THIỆN</h3>
+        <p>Kết nối với hàng trăm game thủ Việt, cùng nhau xây dựng và khám phá thế giới.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>HOÀN TOÀN MIỄN PHÍ</h3>
+        <p>Không phí ẩn, không pay-to-win. Mọi tính năng đều mở cho tất cả người chơi.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3>LỊCH MỞ CỐ ĐỊNH</h3>
+        <p>Hoạt động đều đặn T2–T7 từ 5h sáng đến 11h đêm, giúp bạn dễ dàng lên kế hoạch chơi.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h5"/></svg>
+        </div>
+        <h3>HỖ TRỢ NHANH CHÓNG</h3>
+        <p>Đội ngũ admin luôn online, sẵn sàng giải đáp và hỗ trợ mọi vấn đề trong game.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        </div>
+        <h3>MỌI PHIÊN BẢN JAVA</h3>
+        <p>Từ 1.8 đến 1.21+, tất cả phiên bản Minecraft Java đều kết nối được.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="section" id="join" style="background:rgba(0,0,0,.25);border-top:3px solid #000;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">04 — BẮT ĐẦU CHƠI</div>
+      <h2 class="section-title"><span class="grad">4 BƯỚC</span> ĐỂ THAM GIA</h2>
+      <p class="section-desc">Chỉ mất chưa đầy 5 phút để bạn sẵn sàng bước vào thế giới Nam MC VN.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>TẢI RADMIN VPN</h4>
+        <p>Truy cập trang chủ Radmin VPN và tải phần mềm về máy. Cài đặt và mở ứng dụng.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h4>THAM GIA MẠNG</h4>
+        <p>Nhấn Join Network, nhập tên <code>NamMC_VN1</code> và mật khẩu <code>12345678</code>.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h4>KẾT NỐI MINECRAFT</h4>
+        <p>Mở Minecraft Java, vào Multiplayer → Add Server và nhập IP <code>26.23.188.12</code>.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h4>BẮT ĐẦU CHƠI</h4>
+        <p>Nhấn Join Server và tận hưởng thế giới Nam MC VN cùng bạn bè!</p>
+      </div>
+    </div>
+
+    <div class="connect-banner reveal">
+      <div class="connect-left">
+        <h3>SẴN SÀNG KẾT NỐI?</h3>
+        <p>Sao chép nhanh thông tin và bắt đầu hành trình của bạn ngay hôm nay.</p>
+      </div>
+      <div class="connect-right">
+        <button class="mc-btn mc-btn-gold" data-copy="26.23.188.12">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          SAO CHÉP IP
+        </button>
+        <button class="mc-btn mc-btn-ghost" data-copy="NamMC_VN1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          SAO CHÉP TÊN MẠNG
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-tag">05 — CÂU HỎI THƯỜNG GẶP</div>
+      <h2 class="section-title"><span class="grad">CÓ THẮC MẮC?</span></h2>
+      <p class="section-desc">Những câu hỏi phổ biến nhất từ cộng đồng người chơi Nam MC VN.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>SERVER MỞ CỬA VÀO GIỜ NÀO?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          Server mở cửa từ <b>Thứ 2 đến Thứ 7</b>, mỗi ngày từ <code>05:00 sáng</code> đến <code>23:00 đêm</code> (11 giờ đêm). <b>Chủ nhật</b> server nghỉ để bảo trì và cập nhật. Nếu bạn vào ngoài giờ trên, server sẽ hiện thông báo đóng cửa.
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>TÔI CÓ CẦN TẢI RADMIN VPN KHÔNG?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          Có. Để kết nối vào máy chủ, bạn <b>bắt buộc</b> phải tải và cài đặt Radmin VPN, sau đó tham gia mạng <code>NamMC_VN1</code> với mật khẩu <code>12345678</code>. Không có Radmin, bạn sẽ không thể vào server.
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>SERVER HỖ TRỢ PHIÊN BẢN NÀO?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          Nam MC VN hỗ trợ <b>mọi phiên bản Minecraft Java Edition</b> — từ 1.8, 1.12, 1.16, 1.18, 1.20 đến 1.21+. Chỉ cần bạn dùng Minecraft Java (không phải Bedrock), đều có thể kết nối.
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>TÔI BỊ "CONNECTION TIMED OUT"?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          Nguyên nhân phổ biến nhất: (1) Bạn <b>chưa kết nối Radmin VPN</b> hoặc chưa join mạng; (2) Ngoài giờ mở cửa (T2–T7, 5h–23h); (3) Nhập sai IP. Hãy kiểm tra lại cả 3 điều trên, rồi thử lại với IP <code>26.23.188.12</code>.
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>CHỦ NHẬT SERVER CÓ MỞ KHÔNG?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          <b>Không.</b> Chủ nhật server nghỉ để bảo trì, cập nhật plugin và sao lưu dữ liệu. Server sẽ mở cửa trở lại vào <b>Thứ 2 lúc 05:00 sáng</b>.
+        </div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>CÓ MẤT PHÍ KHI THAM GIA KHÔNG?<span class="faq-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-body">
+          Không. Nam MC VN hoàn toàn <b>miễn phí</b>. Bạn chỉ cần tải Radmin VPN (cũng miễn phí) và Minecraft Java Edition bản quyền để chơi.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <img src="namlogo.png" alt="Nam MC VN" onerror="this.style.display='none'">
+        <span>NAM<span class="g">MC</span> <span class="d">VN</span></span>
+      </div>
+      <p>Máy chủ Minecraft Java chính thức — nơi kết nối những người yêu thích khối vuông và sáng tạo không giới hạn.</p>
+    </div>
+    <div class="footer-col">
+      <h4>ĐIỀU HƯỚNG</h4>
+      <ul>
+        <li><a href="#server">Thông tin server</a></li>
+        <li><a href="#schedule">Lịch hoạt động</a></li>
+        <li><a href="#features">Tính năng</a></li>
+        <li><a href="#join">Cách tham gia</a></li>
+        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>KẾT NỐI NHANH</h4>
+      <ul>
+        <li><a href="#" onclick="copyVal('26.23.188.12');return false;">IP: 26.23.188.12</a></li>
+        <li><a href="#" onclick="copyVal('NamMC_VN1');return false;">Mạng: NamMC_VN1</a></li>
+        <li><a href="#" onclick="copyVal('12345678');return false;">Pass: 12345678</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <strong>NAM MC VN</strong> — All rights reserved.</p>
+    <p>Mở cửa: T2–T7 • 05:00–23:00</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* NAVBAR */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20), {passive:true});
+
+/* REVEAL */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* TOAST */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* COPY */
+function copyVal(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(() => { showToast('ĐÃ SAO CHÉP: ' + text); return true; })
+      .catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('ĐÃ SAO CHÉP: ' + text); }catch(e){}
+  document.body.removeChild(ta);
+  return true;
+}
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const val = btn.getAttribute('data-copy');
+    await copyVal(val);
+    const orig = btn.dataset.orig || btn.innerHTML;
+    btn.dataset.orig = orig;
+    if(btn.classList.contains('info-copy')){
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 1400);
+    } else {
+      btn.textContent = '✓ ĐÃ SAO CHÉP';
+      setTimeout(() => { btn.innerHTML = orig; }, 1400);
+    }
+  });
+});
+
+/* SCHEDULE LIVE STATUS */
+function updateSchedule(){
+  const now = new Date();
+  const day = now.getDay();
+  const hour = now.getHours();
+  const min = now.getMinutes();
+  const isOpenDay = day >= 1 && day <= 6;
+  const isOpenHour = hour >= 5 && hour < 23;
+  const isOpen = isOpenDay && isOpenHour;
+
+  const statusEl = document.getElementById('scheduleStatus');
+  const badge = document.getElementById('statusBadge');
+  const text = document.getElementById('statusText');
+  const info = document.getElementById('statusInfo');
+  const clock = document.getElementById('liveClock');
+
+  clock.textContent = String(hour).padStart(2,'0') + ':' + String(min).padStart(2,'0');
+
+  if(isOpen){
+    statusEl.classList.remove('closed'); statusEl.classList.add('open');
+    badge.className = 'status-badge open';
+    text.textContent = 'ĐANG MỞ CỬA';
+    info.innerHTML = 'Server đang hoạt động. <b>Đóng cửa lúc 23:00 hôm nay.</b>';
+  } else {
+    statusEl.classList.remove('open'); statusEl.classList.add('closed');
+    badge.className = 'status-badge closed';
+    text.textContent = 'ĐANG ĐÓNG CỬA';
+    let msg = '';
+    if(day === 0){
+      msg = 'Hôm nay Chủ Nhật — server nghỉ. Mở cửa lại vào <b>Thứ 2 lúc 05:00</b>.';
+    } else if(day >= 1 && day <= 6 && hour < 5){
+      msg = 'Chưa đến giờ mở cửa. Server sẽ mở lúc <b>05:00 sáng hôm nay</b>.';
+    } else if(day >= 1 && day <= 6 && hour >= 23){
+      if(day === 6){
+        msg = 'Đã đóng cửa. Nghỉ Chủ Nhật — mở lại vào <b>Thứ 2 lúc 05:00</b>.';
+      } else {
+        const names = ['CN','T2','T3','T4','T5','T6','T7'];
+        msg = 'Đã đóng cửa hôm nay. Mở lại vào <b>' + names[day+1] + ' lúc 05:00</b>.';
+      }
+    }
+    info.innerHTML = msg;
+  }
+
+  document.querySelectorAll('.day-card').forEach(c => {
+    const d = parseInt(c.dataset.day, 10);
+    c.classList.toggle('today', d === day);
+  });
+}
+updateSchedule();
+setInterval(updateSchedule, 30000);
+</script>
+</body>
+</html>
