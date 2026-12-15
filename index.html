@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nam MC Survival — Máy Chủ Minecraft</title>
+<link rel="icon" type="image/png" href="namlogo.png">
+<link rel="shortcut icon" type="image/png" href="namlogo.png">
+<link rel="apple-touch-icon" href="namlogo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -35,7 +38,6 @@ body{
   overflow-x:hidden;
 }
 
-/* Ánh sáng nền nhẹ tinh tế */
 body::before{
   content:"";
   position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -97,7 +99,7 @@ body::before{
 .nav-btn:hover{transform:translateY(-1px);opacity:.92}
 @media(max-width:780px){.nav-menu a:not(.nav-btn){display:none}}
 
-/* ============ HERO + BANNER 1 (image) ============ */
+/* ============ HERO + BANNER 1 (image.png) ============ */
 .hero{padding:64px 0 56px}
 .hero-grid{
   display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;
@@ -153,11 +155,11 @@ body::before{
 .ip-code{font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--text)}
 .ip-meta{font-size:.82rem;color:var(--muted)}
 
-/* Khung ảnh Banner 1 (image) */
 .hero-media{
   position:relative;border-radius:18px;overflow:hidden;
   border:1px solid var(--line);background:var(--surface);
   aspect-ratio:16/10;
+  cursor:pointer;
   box-shadow:0 24px 60px rgba(0,0,0,.45);
 }
 .hero-media img{
@@ -208,7 +210,7 @@ section.block{padding:64px 0;border-top:1px solid var(--line)}
 }
 .card-link:hover{text-decoration:underline}
 
-/* ============ BANNERS (image2 & image3) ============ */
+/* ============ BANNERS (image2.png & image3.png) ============ */
 .banners-two{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:820px){.banners-two{grid-template-columns:1fr}}
 
@@ -228,7 +230,6 @@ section.block{padding:64px 0;border-top:1px solid var(--line)}
   padding:4px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);
 }
 
-/* Placeholder gọn nếu ảnh chưa tải lên */
 .img-missing{
   width:100%;height:100%;min-height:180px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
@@ -336,7 +337,7 @@ footer{
 </header>
 
 <main>
-  <!-- HERO + BANNER 1 (image) -->
+  <!-- HERO + BANNER 1 (image.png) -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -372,9 +373,9 @@ footer{
         </div>
       </div>
 
-      <div class="hero-media" onclick="openModal('image', 'Banner 1 — Nam MC Survival')">
-        <img src="image" alt="Banner chính Nam MC Survival" onerror="replaceMissing(this, 'image')">
-        <div class="media-caption">image • Banner chính</div>
+      <div class="hero-media" onclick="openModal('image.png', 'Banner 1 — Nam MC Survival')">
+        <img src="image.png" alt="Banner chính Nam MC Survival" onerror="replaceMissing(this, 'image.png')">
+        <div class="media-caption">image.png • Banner chính</div>
       </div>
     </div>
   </section>
@@ -408,7 +409,7 @@ footer{
     </div>
   </section>
 
-  <!-- BANNER 2 & BANNER 3 (image2, image3) -->
+  <!-- BANNER 2 & BANNER 3 (image2.png, image3.png) -->
   <section class="block" id="banner">
     <div class="container">
       <div class="block-head">
@@ -418,29 +419,29 @@ footer{
       </div>
 
       <div class="banners-two">
-        <div class="banner-box" onclick="openModal('image2', 'Banner 2 — Thế giới & Vùng biển')">
+        <div class="banner-box" onclick="openModal('image2.png', 'Banner 2 — Thế giới & Vùng biển')">
           <div class="banner-thumb">
-            <img src="image2" alt="Banner 2" onerror="replaceMissing(this, 'image2')">
+            <img src="image2.png" alt="Banner 2" onerror="replaceMissing(this, 'image2.png')">
           </div>
           <div class="banner-meta">
             <div>
               <h3>Thế giới &amp; Vùng biển</h3>
               <p>Khám phá, xây dựng và thư giãn trên bản đồ.</p>
             </div>
-            <span class="banner-tag">image2</span>
+            <span class="banner-tag">image2.png</span>
           </div>
         </div>
 
-        <div class="banner-box" onclick="openModal('image3', 'Banner 3 — Cộng đồng Nam MC')">
+        <div class="banner-box" onclick="openModal('image3.png', 'Banner 3 — Cộng đồng Nam MC')">
           <div class="banner-thumb">
-            <img src="image3" alt="Banner 3" onerror="replaceMissing(this, 'image3')">
+            <img src="image3.png" alt="Banner 3" onerror="replaceMissing(this, 'image3.png')">
           </div>
           <div class="banner-meta">
             <div>
               <h3>Cộng đồng &amp; Sự kiện</h3>
               <p>Đồng hành cùng thành viên và đội ngũ quản trị.</p>
             </div>
-            <span class="banner-tag">image3</span>
+            <span class="banner-tag">image3.png</span>
           </div>
         </div>
       </div>
