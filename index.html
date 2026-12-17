@@ -113,7 +113,7 @@ body::after{
 .nav-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 @media(max-width:780px){.nav-menu a:not(.nav-btn){display:none}}
 
-/* ============ HERO + image.png ============ */
+/* ============ HERO + image ============ */
 .hero{padding:68px 0 60px}
 .hero-grid{
   display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
@@ -455,7 +455,7 @@ footer{
   <div class="container nav-inner">
     <a href="#" class="brand">
       <div class="brand-avatar">
-        <img src="namlogo.png" alt="Nam MC" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <img data-base="namlogo" alt="Nam MC" onerror="tryNextExt(this, true)">
         <span style="display:none">NM</span>
       </div>
       <div class="brand-name">Nam MC <em>Survival</em></div>
@@ -471,7 +471,7 @@ footer{
 </header>
 
 <main>
-  <!-- HERO + image.png (KHÔNG TIÊU ĐỀ) -->
+  <!-- HERO + image -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -482,7 +482,7 @@ footer{
 
         <div class="hero-brand-row">
           <div class="hero-logo">
-            <img src="namlogo.png" alt="Logo Nam MC Survival" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <img data-base="namlogo" alt="Logo Nam MC Survival" onerror="tryNextExt(this, true)">
             <span style="display:none">NMC</span>
           </div>
           <div>
@@ -510,7 +510,7 @@ footer{
       </div>
 
       <div class="hero-media" onclick="openModal(0)">
-        <img src="image.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image.png')">
+        <img data-base="image" data-idx="0" alt="Nam MC Survival">
       </div>
     </div>
   </section>
@@ -585,7 +585,7 @@ footer{
     </div>
   </section>
 
-  <!-- THƯ VIỆN ẢNH (KHÔNG TIÊU ĐỀ) -->
+  <!-- THƯ VIỆN ẢNH (KHÔNG TIÊU ĐỀ, HỖ TRỢ MỌI ĐỊNH DẠNG ẢNH) -->
   <section class="block" id="thu-vien">
     <div class="container">
       <div class="block-head">
@@ -597,19 +597,19 @@ footer{
 
       <div class="gallery-bento">
         <div class="banner-box span-7" onclick="openModal(1)">
-          <img src="image2.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image2.png')">
+          <img data-base="image2" data-idx="1" alt="Nam MC Survival">
         </div>
 
         <div class="banner-box span-5" onclick="openModal(2)">
-          <img src="image3.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image3.png')">
+          <img data-base="image3" data-idx="2" alt="Nam MC Survival">
         </div>
 
         <div class="banner-box span-6" onclick="openModal(3)">
-          <img src="image4.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image4.png')">
+          <img data-base="image4" data-idx="3" alt="Nam MC Survival">
         </div>
 
         <div class="banner-box span-6" onclick="openModal(4)">
-          <img src="image5.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image5.png')">
+          <img data-base="image5" data-idx="4" alt="Nam MC Survival">
         </div>
       </div>
     </div>
@@ -721,15 +721,44 @@ footer{
 <div class="toast" id="toast"></div>
 
 <script>
-const GALLERY = [
-  'image.png',
-  'image2.png',
-  'image3.png',
-  'image4.png',
-  'image5.png'
-];
+const EXTS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'bmp', 'svg'];
+const GALLERY_BASES = ['image', 'image2', 'image3', 'image4', 'image5'];
+const resolvedGallery = GALLERY_BASES.map(base => `${base}.png`);
 
 let currentIdx = 0;
+
+function tryNextExt(img, isLogo = false) {
+  const base = img.dataset.base;
+  let extIdx = Number(img.dataset.extIdx || 0);
+  if (extIdx >= EXTS.length) {
+    if (isLogo) {
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
+    } else {
+      const box = document.createElement('div');
+      box.className = 'img-missing';
+      box.innerHTML = `<span>Chưa tìm thấy <code>${base}.*</code></span>`;
+      img.replaceWith(box);
+    }
+    return;
+  }
+  const src = `${base}.${EXTS[extIdx]}`;
+  img.dataset.extIdx = extIdx + 1;
+  img.src = src;
+}
+
+// Khởi chạy tự động dò đuôi ảnh cho logo và 5 ảnh gallery
+document.querySelectorAll('img[data-base]').forEach(img => {
+  const isLogo = img.dataset.base === 'namlogo';
+  img.addEventListener('error', () => tryNextExt(img, isLogo));
+  if (img.dataset.idx !== undefined) {
+    img.addEventListener('load', () => {
+      resolvedGallery[Number(img.dataset.idx)] = img.currentSrc || img.src;
+    });
+  }
+  img.dataset.extIdx = 0;
+  tryNextExt(img, isLogo);
+});
 
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
@@ -744,16 +773,9 @@ function copyVal(text, msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-function replaceMissing(img, file) {
-  const box = document.createElement('div');
-  box.className = 'img-missing';
-  box.innerHTML = `<span>Chưa tìm thấy <code>${file}</code></span>`;
-  img.replaceWith(box);
-}
-
 function renderModal() {
-  document.getElementById('modalImg').src = GALLERY[currentIdx];
-  document.getElementById('modalCount').textContent = `${currentIdx + 1} / ${GALLERY.length}`;
+  document.getElementById('modalImg').src = resolvedGallery[currentIdx];
+  document.getElementById('modalCount').textContent = `${currentIdx + 1} / ${GALLERY_BASES.length}`;
 }
 
 function openModal(index) {
@@ -763,7 +785,7 @@ function openModal(index) {
 }
 
 function stepModal(dir) {
-  currentIdx = (currentIdx + dir + GALLERY.length) % GALLERY.length;
+  currentIdx = (currentIdx + dir + GALLERY_BASES.length) % GALLERY_BASES.length;
   renderModal();
 }
 
