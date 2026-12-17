@@ -39,7 +39,6 @@ body{
   overflow-x:hidden;
 }
 
-/* Nền ánh sáng & lưới tinh tế */
 body::before{
   content:"";
   position:fixed;inset:0;z-index:-2;pointer-events:none;
@@ -186,7 +185,7 @@ body::after{
   background:rgba(13,19,31,.8);border:1px solid var(--line);
   font-size:.86rem;
 }
-.ip-code{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;color:var(--accent)}
+.ip-code{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:var(--accent)}
 .ip-sep{color:rgba(255,255,255,.2)}
 .ip-meta{color:var(--muted)}
 
@@ -207,25 +206,6 @@ body::after{
   transition:transform .6s cubic-bezier(.22,1,.36,1);
 }
 .hero-media:hover img{transform:scale(1.04)}
-.media-overlay{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to top,rgba(6,9,15,.82) 0%,transparent 48%);
-}
-.media-caption{
-  position:absolute;left:16px;right:16px;bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.caption-pill{
-  padding:6px 12px;border-radius:8px;
-  background:rgba(6,9,15,.72);backdrop-filter:blur(10px);
-  border:1px solid var(--line-strong);
-  font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text);
-}
-.caption-zoom{
-  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
-  background:rgba(6,9,15,.72);backdrop-filter:blur(10px);
-  border:1px solid var(--line-strong);color:var(--text);font-size:.9rem;
-}
 
 /* ============ SECTIONS ============ */
 section.block{padding:72px 0;border-top:1px solid var(--line)}
@@ -242,9 +222,53 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
   font-family:'Space Grotesk',sans-serif;
   font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.025em;line-height:1.15;
 }
-.block-head p{color:var(--muted);margin-top:6px;max-width:580px;font-size:.96rem}
+.block-head p{color:var(--muted);margin-top:6px;max-width:620px;font-size:.96rem}
 
-/* ============ INFO CARDS ============ */
+/* ============ RADMIN + KẾT NỐI ============ */
+.steps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;
+}
+@media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+.step-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--surface),rgba(13,19,31,.65));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;transition:border-color .22s ease,transform .22s ease,background .22s ease;
+}
+.step-card:hover{
+  border-color:var(--line-glow);
+  transform:translateY(-3px);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 10px;border-radius:999px;margin-bottom:14px;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;color:var(--accent);
+}
+.step-card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px}
+.step-card p{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+
+.kv-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(6,9,15,.65);border:1px solid var(--line);
+  margin-bottom:10px;
+}
+.kv-box:last-child{margin-bottom:0}
+.kv-label{font-size:.76rem;color:var(--muted);display:block}
+.kv-val{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:var(--text)}
+.copy-mini{
+  padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--accent);font-size:.78rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all .16s ease;
+}
+.copy-mini:hover{border-color:var(--accent);background:var(--surface-3)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
 
@@ -277,18 +301,17 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 }
 .card-link:hover{text-decoration:underline}
 
-/* ============ BENTO GALLERY (image.png -> image5.png) ============ */
+/* ============ BENTO GALLERY (CHỈ HIỂN THỊ ẢNH, KHÔNG TIÊU ĐỀ) ============ */
 .gallery-bento{
   display:grid;
   grid-template-columns:repeat(12,1fr);
   gap:18px;
 }
-.span-12{grid-column:span 12}
 .span-7{grid-column:span 7}
 .span-5{grid-column:span 5}
 .span-6{grid-column:span 6}
 @media(max-width:900px){
-  .span-7,.span-5,.span-6,.span-12{grid-column:span 12}
+  .span-7,.span-5,.span-6{grid-column:span 12}
 }
 
 .banner-box{
@@ -296,48 +319,18 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;cursor:pointer;
   transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
-  display:flex;flex-direction:column;
+  aspect-ratio:16/9;
 }
 .banner-box:hover{
   border-color:var(--line-glow);
   transform:translateY(-3px);
   box-shadow:0 18px 45px rgba(0,0,0,.45);
 }
-.banner-thumb{
-  position:relative;width:100%;overflow:hidden;background:var(--surface-2);
-  aspect-ratio:16/9;
-}
-.banner-box.wide .banner-thumb{aspect-ratio:21/9}
-@media(max-width:700px){
-  .banner-box.wide .banner-thumb{aspect-ratio:16/9}
-}
-.banner-thumb img{
+.banner-box img{
   width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
-.banner-box:hover .banner-thumb img{transform:scale(1.045)}
-.banner-thumb::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to top,rgba(6,9,15,.55) 0%,transparent 45%);
-}
-.banner-badge{
-  position:absolute;top:12px;left:12px;z-index:2;
-  padding:4px 10px;border-radius:999px;
-  background:rgba(6,9,15,.72);backdrop-filter:blur(8px);
-  border:1px solid var(--line-strong);
-  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);
-}
-.banner-meta{
-  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--surface);
-}
-.banner-meta h3{font-size:1rem;font-weight:600;color:var(--text)}
-.banner-meta p{font-size:.86rem;color:var(--muted);margin-top:2px}
-.banner-tag{
-  font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);
-  padding:5px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);
-  white-space:nowrap;
-}
+.banner-box:hover img{transform:scale(1.045)}
 
 .img-missing{
   width:100%;height:100%;min-height:190px;
@@ -412,7 +405,7 @@ footer{
 .modal{
   position:fixed;inset:0;z-index:100;display:none;
   align-items:center;justify-content:center;padding:20px;
-  background:rgba(3,5,9,.86);backdrop-filter:blur(10px);
+  background:rgba(3,5,9,.88);backdrop-filter:blur(10px);
 }
 .modal.open{display:flex}
 .modal-card{
@@ -424,7 +417,7 @@ footer{
   position:relative;background:#04060a;display:flex;align-items:center;justify-content:center;
   min-height:280px;
 }
-.modal-stage img{width:100%;max-height:74vh;object-fit:contain;display:block}
+.modal-stage img{width:100%;max-height:76vh;object-fit:contain;display:block}
 .modal-nav{
   position:absolute;top:50%;transform:translateY(-50%);
   width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);
@@ -436,11 +429,10 @@ footer{
 .modal-prev{left:14px}
 .modal-next{right:14px}
 .modal-foot{
-  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
   border-top:1px solid var(--line);
 }
-.modal-foot span{font-size:.9rem;font-weight:600}
-.modal-count{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);margin-left:10px}
+.modal-count{font-family:'JetBrains Mono',monospace;font-size:.84rem;color:var(--muted)}
 .modal-close{
   padding:8px 16px;border-radius:9px;border:1px solid var(--line-strong);
   background:var(--surface-2);color:var(--text);cursor:pointer;font-size:.85rem;font-weight:500;
@@ -479,7 +471,7 @@ footer{
 </header>
 
 <main>
-  <!-- HERO + ẢNH 1 (image.png) -->
+  <!-- HERO + image.png (KHÔNG TIÊU ĐỀ) -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -500,50 +492,83 @@ footer{
         </div>
 
         <h1>Sinh tồn mượt mà cùng <span>Nam MC</span>.</h1>
-        <p>Máy chủ tập trung vào trải nghiệm sinh tồn ổn định, bảo vệ vùng đất an toàn, vận hành gọn nhẹ và cộng đồng thân thiện.</p>
+        <p>Tải <strong>Radmin VPN</strong>, tham gia mạng <strong>NamMC_VN1</strong> rồi nhập IP máy chủ để bắt đầu chơi cùng cộng đồng.</p>
 
         <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép IP</button>
-          <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener" class="btn btn-secondary">Tham gia Discord</a>
-          <a href="https://nammc-8wg.pages.dev" target="_blank" rel="noopener" class="btn btn-secondary">Website</a>
+          <a href="https://www.radmin-vpn.com/" target="_blank" rel="noopener" class="btn btn-primary">Tải Radmin VPN</a>
+          <button type="button" class="btn btn-secondary" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép IP</button>
+          <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener" class="btn btn-secondary">Discord</a>
         </div>
 
         <div class="ip-strip">
-          <span class="ip-code">26.23.188.12</span>
+          <span class="ip-code">NamMC_VN1</span>
           <span class="ip-sep">|</span>
-          <span class="ip-meta">nammc-8wg.pages.dev</span>
+          <span class="ip-meta">MK: <strong style="color:var(--text);font-family:'JetBrains Mono',monospace">12345678</strong></span>
+          <span class="ip-sep">|</span>
+          <span class="ip-code">26.23.188.12</span>
         </div>
       </div>
 
       <div class="hero-media" onclick="openModal(0)">
-        <img src="image.png" alt="Banner chính Nam MC Survival" onerror="replaceMissing(this, 'image.png')">
-        <div class="media-overlay"></div>
-        <div class="media-caption">
-          <span class="caption-pill">01 • image.png</span>
-          <span class="caption-zoom" aria-hidden="true">⤢</span>
-        </div>
+        <img src="image.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image.png')">
       </div>
     </div>
   </section>
 
-  <!-- KẾT NỐI -->
+  <!-- KẾT NỐI QUA RADMIN VPN -->
   <section class="block" id="ket-noi">
     <div class="container">
       <div class="block-head">
         <div>
-          <div class="eyebrow">Kết nối</div>
-          <h2>Thông tin truy cập</h2>
-          <p>Sử dụng đúng địa chỉ IP và đường dẫn chính thức bên dưới để tham gia máy chủ.</p>
+          <div class="eyebrow">Hướng dẫn vào server</div>
+          <h2>Kết nối qua Radmin VPN</h2>
+          <p>Máy chủ chạy qua mạng ảo Radmin VPN — bạn cần làm đủ 3 bước bên dưới để vào được game.</p>
         </div>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">🌐</div>
-          <div class="card-label">Địa chỉ IP máy chủ</div>
-          <div class="card-value">26.23.188.12</div>
-          <button type="button" class="card-link" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép địa chỉ →</button>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">BƯỚC 1</div>
+          <h3>Tải &amp; cài Radmin VPN</h3>
+          <p>Tải phần mềm Radmin VPN miễn phí về máy tính và mở lên.</p>
+          <a href="https://www.radmin-vpn.com/" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;justify-content:center;padding:10px 16px">Tải tại radmin-vpn.com →</a>
         </div>
+
+        <div class="step-card">
+          <div class="step-num">BƯỚC 2</div>
+          <h3>Tham gia mạng riêng</h3>
+          <p>Chọn <strong>Network → Join Network</strong> rồi nhập đúng thông tin sau:</p>
+          <div class="kv-box">
+            <div>
+              <span class="kv-label">Tên mạng</span>
+              <span class="kv-val">NamMC_VN1</span>
+            </div>
+            <button type="button" class="copy-mini" onclick="copyVal('NamMC_VN1', 'Đã sao chép tên mạng: NamMC_VN1')">Sao chép</button>
+          </div>
+          <div class="kv-box">
+            <div>
+              <span class="kv-label">Mật khẩu</span>
+              <span class="kv-val">12345678</span>
+            </div>
+            <button type="button" class="copy-mini" onclick="copyVal('12345678', 'Đã sao chép mật khẩu: 12345678')">Sao chép</button>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">BƯỚC 3</div>
+          <h3>Vào Minecraft &amp; nhập IP</h3>
+          <p>Mở game, chọn <strong>Multiplayer → Add Server</strong> và dán địa chỉ IP máy chủ.</p>
+          <div class="kv-box">
+            <div>
+              <span class="kv-label">Địa chỉ IP máy chủ</span>
+              <span class="kv-val">26.23.188.12</span>
+            </div>
+            <button type="button" class="copy-mini" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
         <div class="card">
           <div class="card-icon">💻</div>
           <div class="card-label">Trang web chính thức</div>
@@ -560,76 +585,31 @@ footer{
     </div>
   </section>
 
-  <!-- THƯ VIỆN ẢNH (image2.png, image3.png, image4.png, image5.png) -->
+  <!-- THƯ VIỆN ẢNH (KHÔNG TIÊU ĐỀ) -->
   <section class="block" id="thu-vien">
     <div class="container">
       <div class="block-head">
         <div>
-          <div class="eyebrow">Thư viện máy chủ</div>
-          <h2>Không gian &amp; Hoạt động</h2>
-          <p>Bộ sưu tập 5 ảnh gốc đặt cùng thư mục với <code>index.html</code>. Bấm vào bất kỳ ảnh nào để phóng to và chuyển ảnh.</p>
+          <div class="eyebrow">Thư viện</div>
+          <h2>Hình ảnh máy chủ</h2>
         </div>
       </div>
 
       <div class="gallery-bento">
-        <!-- image2.png -->
         <div class="banner-box span-7" onclick="openModal(1)">
-          <div class="banner-thumb">
-            <span class="banner-badge">02 / 05</span>
-            <img src="image2.png" alt="Thế giới & Vùng biển" onerror="replaceMissing(this, 'image2.png')">
-          </div>
-          <div class="banner-meta">
-            <div>
-              <h3>Thế giới &amp; Khám phá</h3>
-              <p>Tự do phiêu lưu, khai thác và xây dựng công trình riêng.</p>
-            </div>
-            <span class="banner-tag">image2.png</span>
-          </div>
+          <img src="image2.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image2.png')">
         </div>
 
-        <!-- image3.png -->
         <div class="banner-box span-5" onclick="openModal(2)">
-          <div class="banner-thumb">
-            <span class="banner-badge">03 / 05</span>
-            <img src="image3.png" alt="Cộng đồng & Sự kiện" onerror="replaceMissing(this, 'image3.png')">
-          </div>
-          <div class="banner-meta">
-            <div>
-              <h3>Cộng đồng &amp; Sự kiện</h3>
-              <p>Đồng hành cùng thành viên và đội ngũ quản trị.</p>
-            </div>
-            <span class="banner-tag">image3.png</span>
-          </div>
+          <img src="image3.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image3.png')">
         </div>
 
-        <!-- image4.png -->
         <div class="banner-box span-6" onclick="openModal(3)">
-          <div class="banner-thumb">
-            <span class="banner-badge">04 / 05</span>
-            <img src="image4.png" alt="Công trình & Căn cứ" onerror="replaceMissing(this, 'image4.png')">
-          </div>
-          <div class="banner-meta">
-            <div>
-              <h3>Công trình &amp; Căn cứ</h3>
-              <p>Bảo vệ vùng đất an toàn cho mọi công trình của bạn.</p>
-            </div>
-            <span class="banner-tag">image4.png</span>
-          </div>
+          <img src="image4.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image4.png')">
         </div>
 
-        <!-- image5.png -->
         <div class="banner-box span-6" onclick="openModal(4)">
-          <div class="banner-thumb">
-            <span class="banner-badge">05 / 05</span>
-            <img src="image5.png" alt="Sinh tồn & Giao thương" onerror="replaceMissing(this, 'image5.png')">
-          </div>
-          <div class="banner-meta">
-            <div>
-              <h3>Sinh tồn &amp; Giao thương</h3>
-              <p>Không khí chơi game thân thiện, mượt mà mỗi ngày.</p>
-            </div>
-            <span class="banner-tag">image5.png</span>
-          </div>
+          <img src="image5.png" alt="Nam MC Survival" onerror="replaceMissing(this, 'image5.png')">
         </div>
       </div>
     </div>
@@ -698,7 +678,7 @@ footer{
       <div class="faq">
         <details open>
           <summary>Làm sao để vào máy chủ?<span>+</span></summary>
-          <p>Mở Minecraft phiên bản phù hợp, vào Multiplayer → Add Server, nhập IP <strong>26.23.188.12</strong> và kết nối.</p>
+          <p>Tải <strong>Radmin VPN</strong>, vào mạng <strong>NamMC_VN1</strong> (mật khẩu <strong>12345678</strong>), sau đó mở Minecraft → Multiplayer → Add Server và nhập IP <strong>26.23.188.12</strong>.</p>
         </details>
         <details>
           <summary>Khung giờ hoạt động như thế nào?<span>+</span></summary>
@@ -715,7 +695,7 @@ footer{
 
 <footer>
   <div class="container footer-row">
-    <div><strong>Nam MC Survival</strong> • IP: 26.23.188.12</div>
+    <div><strong>Nam MC Survival</strong> • Mạng Radmin: NamMC_VN1 • IP: 26.23.188.12</div>
     <div class="footer-links">
       <a href="https://nammc-8wg.pages.dev" target="_blank" rel="noopener">nammc-8wg.pages.dev</a>
       <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener">Discord</a>
@@ -723,7 +703,7 @@ footer{
   </div>
 </footer>
 
-<!-- LIGHTBOX MODAL CÓ NÚT CHUYỂN ẢNH -->
+<!-- LIGHTBOX MODAL (CHỈ XEM ẢNH, KHÔNG TIÊU ĐỀ) -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-card">
     <div class="modal-stage">
@@ -732,10 +712,7 @@ footer{
       <button type="button" class="modal-nav modal-next" onclick="stepModal(1)" aria-label="Ảnh tiếp">›</button>
     </div>
     <div class="modal-foot">
-      <div>
-        <span id="modalTitle">Banner</span>
-        <span class="modal-count" id="modalCount">1 / 5</span>
-      </div>
+      <span class="modal-count" id="modalCount">1 / 5</span>
       <button type="button" class="modal-close" onclick="closeModal()">Đóng</button>
     </div>
   </div>
@@ -745,11 +722,11 @@ footer{
 
 <script>
 const GALLERY = [
-  { src: 'image.png',  title: 'Banner chính — Nam MC Survival (image.png)' },
-  { src: 'image2.png', title: 'Lobby Server (image2.png)' },
-  { src: 'image3.png', title: 'Công Trình (image3.png)' },
-  { src: 'image4.png', title: 'Khác (image4.png)' },
-  { src: 'image5.png', title: 'Khác (image5.png)' }
+  'image.png',
+  'image2.png',
+  'image3.png',
+  'image4.png',
+  'image5.png'
 ];
 
 let currentIdx = 0;
@@ -770,14 +747,12 @@ function copyVal(text, msg) {
 function replaceMissing(img, file) {
   const box = document.createElement('div');
   box.className = 'img-missing';
-  box.innerHTML = `<span>Chưa tìm thấy ảnh <code>${file}</code></span><span style="font-size:.76rem;opacity:.75">Hãy đặt file cùng thư mục với index.html</span>`;
+  box.innerHTML = `<span>Chưa tìm thấy <code>${file}</code></span>`;
   img.replaceWith(box);
 }
 
 function renderModal() {
-  const item = GALLERY[currentIdx];
-  document.getElementById('modalImg').src = item.src;
-  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalImg').src = GALLERY[currentIdx];
   document.getElementById('modalCount').textContent = `${currentIdx + 1} / ${GALLERY.length}`;
 }
 
