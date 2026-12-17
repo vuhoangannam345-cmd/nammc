@@ -12,22 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090c12;
-  --surface:#101520;
-  --surface-2:#151c2b;
+  --bg:#06090f;
+  --surface:#0d131f;
+  --surface-2:#131b2b;
+  --surface-3:#1a2438;
   --line:rgba(255,255,255,.08);
-  --line-hover:rgba(94,234,212,.38);
-  --text:#f3f6fb;
-  --muted:#8d9bb0;
+  --line-strong:rgba(255,255,255,.15);
+  --line-glow:rgba(56,189,248,.45);
+  --text:#f4f7fc;
+  --muted:#8f9eb5;
   --accent:#38bdf8;
-  --accent-soft:rgba(56,189,248,.12);
-  --emerald:#34d399;
+  --accent-2:#34d399;
   --amber:#fbbf24;
-  --radius:14px;
+  --radius:16px;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 body{
   font-family:'Inter',sans-serif;
@@ -38,30 +39,42 @@ body{
   overflow-x:hidden;
 }
 
+/* Nền ánh sáng & lưới tinh tế */
 body::before{
   content:"";
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(900px circle at 50% -10%,rgba(56,189,248,.11),transparent 60%),
-    radial-gradient(700px circle at 88% 35%,rgba(52,211,153,.06),transparent 55%);
+    radial-gradient(900px circle at 15% -5%,rgba(56,189,248,.14),transparent 58%),
+    radial-gradient(750px circle at 88% 20%,rgba(52,211,153,.09),transparent 55%),
+    radial-gradient(600px circle at 50% 95%,rgba(56,189,248,.06),transparent 60%);
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%);
 }
 
-.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
 
 /* ============ NAVBAR ============ */
 .nav{
   position:sticky;top:0;z-index:50;
-  backdrop-filter:blur(14px);
-  background:rgba(9,12,18,.78);
+  backdrop-filter:blur(16px);
+  background:rgba(6,9,15,.72);
   border-bottom:1px solid var(--line);
-  transition:background .2s ease,border-color .2s ease;
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
 .nav.scrolled{
-  background:rgba(9,12,18,.94);
-  border-bottom-color:rgba(255,255,255,.12);
+  background:rgba(6,9,15,.92);
+  border-bottom-color:var(--line-strong);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
 }
 .nav-inner{
-  height:68px;
+  height:70px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
 .brand{
@@ -69,248 +82,377 @@ body::before{
   text-decoration:none;color:var(--text);
 }
 .brand-avatar{
-  width:34px;height:34px;border-radius:9px;
-  border:1px solid var(--line);
+  width:38px;height:38px;border-radius:11px;
+  border:1px solid var(--line-strong);
   background:var(--surface-2);
   display:grid;place-items:center;
   overflow:hidden;flex-shrink:0;
+  box-shadow:0 0 18px rgba(56,189,248,.16);
 }
 .brand-avatar img{width:100%;height:100%;object-fit:cover}
 .brand-avatar span{
-  font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;color:var(--accent);
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--accent);
 }
 .brand-name{
-  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.02em;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.02em;
 }
 .brand-name em{font-style:normal;color:var(--accent)}
 
-.nav-menu{display:flex;align-items:center;gap:24px}
+.nav-menu{display:flex;align-items:center;gap:26px}
 .nav-menu a{
   color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;
   transition:color .18s ease;
 }
 .nav-menu a:hover{color:var(--text)}
 .nav-btn{
-  padding:9px 16px;border-radius:10px;
-  background:var(--text);color:var(--bg) !important;
-  font-weight:600 !important;font-size:.86rem !important;
-  transition:transform .15s ease,opacity .15s ease;
+  padding:9px 18px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#0ea5e9);
+  color:#041019 !important;font-weight:700 !important;font-size:.86rem !important;
+  box-shadow:0 4px 18px rgba(56,189,248,.28);
+  transition:transform .16s ease,filter .16s ease;
 }
-.nav-btn:hover{transform:translateY(-1px);opacity:.92}
+.nav-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 @media(max-width:780px){.nav-menu a:not(.nav-btn){display:none}}
 
-/* ============ HERO + BANNER 1 (image.png) ============ */
-.hero{padding:64px 0 56px}
+/* ============ HERO + image.png ============ */
+.hero{padding:68px 0 60px}
 .hero-grid{
-  display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
 }
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:34px}}
 
 .status-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 12px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);
-  font-size:.82rem;color:var(--muted);margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(13,19,31,.85);border:1px solid var(--line-strong);
+  font-size:.82rem;font-weight:500;color:var(--text);margin-bottom:22px;
+  backdrop-filter:blur(8px);
 }
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
-.status-dot.off{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent-2);box-shadow:0 0 12px var(--accent-2);
+  animation:pulse 2s infinite;
+}
+.status-dot.off{background:var(--amber);box-shadow:0 0 12px var(--amber);animation:none}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.25);opacity:.65}
+}
 
-.hero-brand-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.hero-brand-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .hero-logo{
-  width:52px;height:52px;border-radius:12px;
-  border:1px solid var(--line);background:var(--surface);
+  width:56px;height:56px;border-radius:14px;
+  border:1px solid var(--line-strong);background:var(--surface);
   overflow:hidden;display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
 }
 .hero-logo img{width:100%;height:100%;object-fit:cover}
 .hero-logo span{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent)}
 
 .hero h1{
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(2.3rem,4.5vw,3.5rem);
-  line-height:1.1;letter-spacing:-.03em;
-  margin-bottom:16px;
+  font-size:clamp(2.4rem,4.6vw,3.65rem);
+  line-height:1.08;letter-spacing:-.035em;
+  margin-bottom:18px;
 }
-.hero h1 span{color:var(--accent)}
+.hero h1 span{
+  background:linear-gradient(120deg,#38bdf8,#34d399);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .hero p{
-  color:var(--muted);font-size:1.02rem;max-width:520px;margin-bottom:28px;
+  color:var(--muted);font-size:1.04rem;max-width:520px;margin-bottom:30px;
 }
 
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  padding:12px 18px;border-radius:10px;
-  font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer;
+  padding:13px 20px;border-radius:11px;
+  font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;
   border:1px solid transparent;transition:all .18s ease;
 }
-.btn-primary{background:var(--accent);color:#061018}
-.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--line)}
-.btn-secondary:hover{border-color:var(--line-hover);background:var(--surface-2)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#0ea5e9);
+  color:#041019;box-shadow:0 8px 24px rgba(56,189,248,.28);
+}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-secondary{
+  background:var(--surface);color:var(--text);border-color:var(--line-strong);
+}
+.btn-secondary:hover{border-color:var(--line-glow);background:var(--surface-2);transform:translateY(-2px)}
 
 .ip-strip{
-  display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:10px 14px;border-radius:12px;
-  background:var(--surface);border:1px solid var(--line);
+  display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 16px;border-radius:12px;
+  background:rgba(13,19,31,.8);border:1px solid var(--line);
+  font-size:.86rem;
 }
-.ip-code{font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--text)}
-.ip-meta{font-size:.82rem;color:var(--muted)}
+.ip-code{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;color:var(--accent)}
+.ip-sep{color:rgba(255,255,255,.2)}
+.ip-meta{color:var(--muted)}
 
 .hero-media{
-  position:relative;border-radius:18px;overflow:hidden;
-  border:1px solid var(--line);background:var(--surface);
-  aspect-ratio:16/10;
-  cursor:pointer;
-  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--surface);
+  aspect-ratio:16/10;cursor:pointer;
+  box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.08);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.hero-media:hover{
+  transform:translateY(-3px);
+  border-color:var(--line-glow);
+  box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 35px rgba(56,189,248,.16);
 }
 .hero-media img{
   width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .6s ease;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
 }
-.hero-media:hover img{transform:scale(1.03)}
+.hero-media:hover img{transform:scale(1.04)}
+.media-overlay{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,9,15,.82) 0%,transparent 48%);
+}
 .media-caption{
-  position:absolute;left:14px;bottom:14px;
+  position:absolute;left:16px;right:16px;bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.caption-pill{
   padding:6px 12px;border-radius:8px;
-  background:rgba(9,12,18,.78);backdrop-filter:blur(8px);
-  border:1px solid var(--line);
+  background:rgba(6,9,15,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);
   font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text);
+}
+.caption-zoom{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(6,9,15,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);color:var(--text);font-size:.9rem;
 }
 
 /* ============ SECTIONS ============ */
-section.block{padding:64px 0;border-top:1px solid var(--line)}
-.block-head{margin-bottom:32px}
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+.block-head{
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  margin-bottom:34px;
+}
 .eyebrow{
-  font-family:'JetBrains Mono',monospace;font-size:.76rem;
-  text-transform:uppercase;letter-spacing:.1em;color:var(--accent);
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
   margin-bottom:8px;
 }
 .block-head h2{
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.02em;
+  font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.025em;line-height:1.15;
 }
-.block-head p{color:var(--muted);margin-top:6px;max-width:580px}
+.block-head p{color:var(--muted);margin-top:6px;max-width:580px;font-size:.96rem}
 
 /* ============ INFO CARDS ============ */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
 
 .card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px;transition:border-color .2s ease,transform .2s ease;
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--surface),rgba(13,19,31,.65));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;transition:border-color .22s ease,transform .22s ease,background .22s ease;
 }
-.card:hover{border-color:var(--line-hover);transform:translateY(-2px)}
-.card-label{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.card:hover{
+  border-color:var(--line-glow);
+  transform:translateY(-3px);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+}
+.card-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;margin-bottom:14px;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);
+  color:var(--accent);font-size:1.1rem;
+}
+.card-label{font-size:.82rem;color:var(--muted);margin-bottom:6px}
 .card-value{
-  font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:600;color:var(--text);
-  margin-bottom:10px;word-break:break-all;
+  font-family:'JetBrains Mono',monospace;font-size:1.02rem;font-weight:600;color:var(--text);
+  margin-bottom:12px;word-break:break-all;
 }
 .card-link{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:.84rem;color:var(--accent);text-decoration:none;background:none;border:none;
-  cursor:pointer;padding:0;font-weight:500;
+  font-size:.86rem;color:var(--accent);text-decoration:none;background:none;border:none;
+  cursor:pointer;padding:0;font-weight:600;
 }
 .card-link:hover{text-decoration:underline}
 
-/* ============ BANNERS (image2.png & image3.png) ============ */
-.banners-two{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-@media(max-width:820px){.banners-two{grid-template-columns:1fr}}
+/* ============ BENTO GALLERY (image.png -> image5.png) ============ */
+.gallery-bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:18px;
+}
+.span-12{grid-column:span 12}
+.span-7{grid-column:span 7}
+.span-5{grid-column:span 5}
+.span-6{grid-column:span 6}
+@media(max-width:900px){
+  .span-7,.span-5,.span-6,.span-12{grid-column:span 12}
+}
 
 .banner-box{
+  position:relative;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;cursor:pointer;transition:border-color .2s ease,transform .2s ease;
+  overflow:hidden;cursor:pointer;
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+  display:flex;flex-direction:column;
 }
-.banner-box:hover{border-color:var(--line-hover);transform:translateY(-2px)}
-.banner-thumb{aspect-ratio:16/9;background:var(--surface-2);overflow:hidden}
-.banner-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
-.banner-box:hover .banner-thumb img{transform:scale(1.03)}
-.banner-meta{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.banner-meta h3{font-size:.98rem;font-weight:600}
-.banner-meta p{font-size:.85rem;color:var(--muted);margin-top:2px}
+.banner-box:hover{
+  border-color:var(--line-glow);
+  transform:translateY(-3px);
+  box-shadow:0 18px 45px rgba(0,0,0,.45);
+}
+.banner-thumb{
+  position:relative;width:100%;overflow:hidden;background:var(--surface-2);
+  aspect-ratio:16/9;
+}
+.banner-box.wide .banner-thumb{aspect-ratio:21/9}
+@media(max-width:700px){
+  .banner-box.wide .banner-thumb{aspect-ratio:16/9}
+}
+.banner-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.banner-box:hover .banner-thumb img{transform:scale(1.045)}
+.banner-thumb::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,9,15,.55) 0%,transparent 45%);
+}
+.banner-badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(6,9,15,.72);backdrop-filter:blur(8px);
+  border:1px solid var(--line-strong);
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);
+}
+.banner-meta{
+  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface);
+}
+.banner-meta h3{font-size:1rem;font-weight:600;color:var(--text)}
+.banner-meta p{font-size:.86rem;color:var(--muted);margin-top:2px}
 .banner-tag{
-  font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);
-  padding:4px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);
+  padding:5px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);
+  white-space:nowrap;
 }
 
 .img-missing{
-  width:100%;height:100%;min-height:180px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  color:var(--muted);font-size:.82rem;background:var(--surface-2);padding:16px;text-align:center;
+  width:100%;height:100%;min-height:190px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--muted);font-size:.84rem;background:var(--surface-2);padding:20px;text-align:center;
 }
-.img-missing code{font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.img-missing code{
+  font-family:'JetBrains Mono',monospace;color:var(--accent);
+  background:rgba(56,189,248,.1);padding:2px 8px;border-radius:6px;
+}
 
 /* ============ SCHEDULE & FEATURES ============ */
 .schedule-bar{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-  padding:18px 22px;border-radius:var(--radius);
-  background:var(--surface);border:1px solid var(--line);margin-bottom:16px;
+  padding:20px 24px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);margin-bottom:18px;
 }
-.clock{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.clock{
+  font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;
+  color:var(--accent);background:rgba(56,189,248,.08);
+  padding:6px 14px;border-radius:10px;border:1px solid rgba(56,189,248,.2);
+}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-@media(max-width:820px){.days{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.days{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:480px){.days{grid-template-columns:repeat(2,1fr)}}
 .day{
-  padding:14px 10px;border-radius:12px;text-align:center;
+  padding:16px 10px;border-radius:13px;text-align:center;
   background:var(--surface);border:1px solid var(--line);
+  transition:border-color .2s ease;
 }
-.day.today{border-color:var(--emerald);background:rgba(52,211,153,.06)}
-.day.off{opacity:.55}
-.day-t{font-size:.82rem;font-weight:600;margin-bottom:4px}
-.day-h{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--emerald)}
+.day.today{
+  border-color:var(--accent-2);
+  background:rgba(52,211,153,.08);
+  box-shadow:0 0 22px rgba(52,211,153,.12);
+}
+.day.off{opacity:.52}
+.day-t{font-size:.84rem;font-weight:600;margin-bottom:4px}
+.day-h{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--accent-2)}
 .day.off .day-h{color:var(--muted)}
 
-.feat-item h3{font-size:1rem;font-weight:600;margin-bottom:6px}
-.feat-item p{font-size:.9rem;color:var(--muted)}
+.feat-item h3{font-size:1.05rem;font-weight:600;margin-bottom:8px}
+.feat-item p{font-size:.92rem;color:var(--muted)}
 
 /* ============ FAQ ============ */
-.faq{display:flex;flex-direction:column;gap:10px}
+.faq{display:flex;flex-direction:column;gap:12px;max-width:860px}
 details{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:16px 20px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;transition:border-color .2s ease;
 }
+details[open]{border-color:var(--line-strong);background:var(--surface-2)}
 summary{
-  cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;
+  cursor:pointer;font-weight:600;font-size:.96rem;list-style:none;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 summary::-webkit-details-marker{display:none}
-details p{margin-top:10px;color:var(--muted);font-size:.92rem}
+summary span{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:1.1rem}
+details[open] summary span{transform:rotate(45deg);display:inline-block}
+details p{margin-top:12px;color:var(--muted);font-size:.93rem}
 
-/* ============ FOOTER & MODAL ============ */
+/* ============ FOOTER & LIGHTBOX MODAL ============ */
 footer{
-  border-top:1px solid var(--line);padding:32px 0;
-  color:var(--muted);font-size:.86rem;
+  border-top:1px solid var(--line);padding:36px 0;
+  color:var(--muted);font-size:.88rem;background:rgba(6,9,15,.6);
 }
 .footer-row{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
 }
-.footer-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a{color:var(--muted);text-decoration:none}
-.footer-links a:hover{color:var(--text)}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;transition:color .18s ease}
+.footer-links a:hover{color:var(--accent)}
 
 .modal{
   position:fixed;inset:0;z-index:100;display:none;
   align-items:center;justify-content:center;padding:20px;
-  background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+  background:rgba(3,5,9,.86);backdrop-filter:blur(10px);
 }
 .modal.open{display:flex}
 .modal-card{
-  max-width:920px;width:100%;background:var(--surface);
-  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  position:relative;max-width:1000px;width:100%;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.7);
 }
-.modal-card img{width:100%;max-height:74vh;object-fit:contain;background:#05070b;display:block}
+.modal-stage{
+  position:relative;background:#04060a;display:flex;align-items:center;justify-content:center;
+  min-height:280px;
+}
+.modal-stage img{width:100%;max-height:74vh;object-fit:contain;display:block}
+.modal-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);
+  background:rgba(6,9,15,.72);color:var(--text);cursor:pointer;
+  font-size:1.2rem;display:grid;place-items:center;
+  transition:background .18s ease,border-color .18s ease;
+}
+.modal-nav:hover{background:var(--surface-3);border-color:var(--accent)}
+.modal-prev{left:14px}
+.modal-next{right:14px}
 .modal-foot{
-  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
   border-top:1px solid var(--line);
 }
-.modal-foot span{font-size:.88rem;font-weight:600}
+.modal-foot span{font-size:.9rem;font-weight:600}
+.modal-count{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);margin-left:10px}
 .modal-close{
-  padding:7px 14px;border-radius:8px;border:1px solid var(--line);
-  background:var(--surface-2);color:var(--text);cursor:pointer;font-size:.84rem;
+  padding:8px 16px;border-radius:9px;border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--text);cursor:pointer;font-size:.85rem;font-weight:500;
 }
+.modal-close:hover{border-color:var(--accent);color:var(--accent)}
 
 .toast{
   position:fixed;bottom:24px;right:24px;z-index:200;
-  padding:11px 16px;border-radius:10px;
-  background:var(--text);color:var(--bg);font-size:.84rem;font-weight:600;
-  opacity:0;transform:translateY(10px);transition:all .2s ease;pointer-events:none;
+  padding:12px 18px;border-radius:11px;
+  background:var(--text);color:var(--bg);font-size:.86rem;font-weight:600;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(12px);transition:all .22s ease;pointer-events:none;
 }
 .toast.show{opacity:1;transform:translateY(0)}
 </style>
@@ -328,7 +470,7 @@ footer{
     </a>
     <nav class="nav-menu">
       <a href="#ket-noi">Kết nối</a>
-      <a href="#banner">Hình ảnh</a>
+      <a href="#thu-vien">Hình ảnh</a>
       <a href="#lich">Lịch mở</a>
       <a href="#tinh-nang">Tính năng</a>
       <a href="#ket-noi" class="nav-btn">Vào chơi</a>
@@ -337,7 +479,7 @@ footer{
 </header>
 
 <main>
-  <!-- HERO + BANNER 1 (image.png) -->
+  <!-- HERO + ẢNH 1 (image.png) -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -353,7 +495,7 @@ footer{
           </div>
           <div>
             <div style="font-size:.82rem;color:var(--muted)">Phiên bản máy chủ</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600">Minecraft 1.21.x • Survival</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:.94rem;font-weight:600">Minecraft 1.21.x • Survival</div>
           </div>
         </div>
 
@@ -362,20 +504,24 @@ footer{
 
         <div class="actions">
           <button type="button" class="btn btn-primary" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép IP</button>
-          <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener" class="btn btn-secondary">Discord</a>
+          <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener" class="btn btn-secondary">Tham gia Discord</a>
           <a href="https://nammc-8wg.pages.dev" target="_blank" rel="noopener" class="btn btn-secondary">Website</a>
         </div>
 
         <div class="ip-strip">
           <span class="ip-code">26.23.188.12</span>
-          <span class="ip-meta">•</span>
+          <span class="ip-sep">|</span>
           <span class="ip-meta">nammc-8wg.pages.dev</span>
         </div>
       </div>
 
-      <div class="hero-media" onclick="openModal('image.png', 'Banner 1 — Nam MC Survival')">
+      <div class="hero-media" onclick="openModal(0)">
         <img src="image.png" alt="Banner chính Nam MC Survival" onerror="replaceMissing(this, 'image.png')">
-        <div class="media-caption">image.png • Banner chính</div>
+        <div class="media-overlay"></div>
+        <div class="media-caption">
+          <span class="caption-pill">01 • image.png</span>
+          <span class="caption-zoom" aria-hidden="true">⤢</span>
+        </div>
       </div>
     </div>
   </section>
@@ -384,23 +530,28 @@ footer{
   <section class="block" id="ket-noi">
     <div class="container">
       <div class="block-head">
-        <div class="eyebrow">Kết nối</div>
-        <h2>Thông tin truy cập</h2>
-        <p>Sử dụng đúng địa chỉ IP và đường dẫn chính thức bên dưới để tham gia máy chủ.</p>
+        <div>
+          <div class="eyebrow">Kết nối</div>
+          <h2>Thông tin truy cập</h2>
+          <p>Sử dụng đúng địa chỉ IP và đường dẫn chính thức bên dưới để tham gia máy chủ.</p>
+        </div>
       </div>
 
       <div class="grid-3">
         <div class="card">
+          <div class="card-icon">🌐</div>
           <div class="card-label">Địa chỉ IP máy chủ</div>
           <div class="card-value">26.23.188.12</div>
           <button type="button" class="card-link" onclick="copyVal('26.23.188.12', 'Đã sao chép IP: 26.23.188.12')">Sao chép địa chỉ →</button>
         </div>
         <div class="card">
+          <div class="card-icon">💻</div>
           <div class="card-label">Trang web chính thức</div>
           <div class="card-value">nammc-8wg.pages.dev</div>
           <a href="https://nammc-8wg.pages.dev" target="_blank" rel="noopener" class="card-link">Mở website →</a>
         </div>
         <div class="card">
+          <div class="card-icon">💬</div>
           <div class="card-label">Cộng đồng Discord</div>
           <div class="card-value">discord.gg/eEyGQfhdcD</div>
           <a href="https://discord.gg/eEyGQfhdcD" target="_blank" rel="noopener" class="card-link">Tham gia kênh →</a>
@@ -409,32 +560,38 @@ footer{
     </div>
   </section>
 
-  <!-- BANNER 2 & BANNER 3 (image2.png, image3.png) -->
-  <section class="block" id="banner">
+  <!-- THƯ VIỆN ẢNH (image2.png, image3.png, image4.png, image5.png) -->
+  <section class="block" id="thu-vien">
     <div class="container">
       <div class="block-head">
-        <div class="eyebrow">Thư viện</div>
-        <h2>Không gian máy chủ</h2>
-        <p>Bấm vào từng ảnh để xem kích thước lớn.</p>
+        <div>
+          <div class="eyebrow">Thư viện máy chủ</div>
+          <h2>Không gian &amp; Hoạt động</h2>
+          <p>Bộ sưu tập 5 ảnh gốc đặt cùng thư mục với <code>index.html</code>. Bấm vào bất kỳ ảnh nào để phóng to và chuyển ảnh.</p>
+        </div>
       </div>
 
-      <div class="banners-two">
-        <div class="banner-box" onclick="openModal('image2.png', 'Banner 2 — Thế giới & Vùng biển')">
+      <div class="gallery-bento">
+        <!-- image2.png -->
+        <div class="banner-box span-7" onclick="openModal(1)">
           <div class="banner-thumb">
-            <img src="image2.png" alt="Banner 2" onerror="replaceMissing(this, 'image2.png')">
+            <span class="banner-badge">02 / 05</span>
+            <img src="image2.png" alt="Thế giới & Vùng biển" onerror="replaceMissing(this, 'image2.png')">
           </div>
           <div class="banner-meta">
             <div>
-              <h3>Thế giới &amp; Vùng biển</h3>
-              <p>Khám phá, xây dựng và thư giãn trên bản đồ.</p>
+              <h3>Thế giới &amp; Khám phá</h3>
+              <p>Tự do phiêu lưu, khai thác và xây dựng công trình riêng.</p>
             </div>
             <span class="banner-tag">image2.png</span>
           </div>
         </div>
 
-        <div class="banner-box" onclick="openModal('image3.png', 'Banner 3 — Cộng đồng Nam MC')">
+        <!-- image3.png -->
+        <div class="banner-box span-5" onclick="openModal(2)">
           <div class="banner-thumb">
-            <img src="image3.png" alt="Banner 3" onerror="replaceMissing(this, 'image3.png')">
+            <span class="banner-badge">03 / 05</span>
+            <img src="image3.png" alt="Cộng đồng & Sự kiện" onerror="replaceMissing(this, 'image3.png')">
           </div>
           <div class="banner-meta">
             <div>
@@ -442,6 +599,36 @@ footer{
               <p>Đồng hành cùng thành viên và đội ngũ quản trị.</p>
             </div>
             <span class="banner-tag">image3.png</span>
+          </div>
+        </div>
+
+        <!-- image4.png -->
+        <div class="banner-box span-6" onclick="openModal(3)">
+          <div class="banner-thumb">
+            <span class="banner-badge">04 / 05</span>
+            <img src="image4.png" alt="Công trình & Căn cứ" onerror="replaceMissing(this, 'image4.png')">
+          </div>
+          <div class="banner-meta">
+            <div>
+              <h3>Công trình &amp; Căn cứ</h3>
+              <p>Bảo vệ vùng đất an toàn cho mọi công trình của bạn.</p>
+            </div>
+            <span class="banner-tag">image4.png</span>
+          </div>
+        </div>
+
+        <!-- image5.png -->
+        <div class="banner-box span-6" onclick="openModal(4)">
+          <div class="banner-thumb">
+            <span class="banner-badge">05 / 05</span>
+            <img src="image5.png" alt="Sinh tồn & Giao thương" onerror="replaceMissing(this, 'image5.png')">
+          </div>
+          <div class="banner-meta">
+            <div>
+              <h3>Sinh tồn &amp; Giao thương</h3>
+              <p>Không khí chơi game thân thiện, mượt mà mỗi ngày.</p>
+            </div>
+            <span class="banner-tag">image5.png</span>
           </div>
         </div>
       </div>
@@ -452,13 +639,15 @@ footer{
   <section class="block" id="lich">
     <div class="container">
       <div class="block-head">
-        <div class="eyebrow">Lịch vận hành</div>
-        <h2>Thời gian mở cửa</h2>
-        <p>Hoạt động 05:00 – 23:00 từ Thứ 2 đến Thứ 7 (UTC+7).</p>
+        <div>
+          <div class="eyebrow">Lịch vận hành</div>
+          <h2>Thời gian mở cửa</h2>
+          <p>Hoạt động 05:00 – 23:00 từ Thứ 2 đến Thứ 7 (UTC+7).</p>
+        </div>
       </div>
 
       <div class="schedule-bar">
-        <div id="scheduleSummary" style="font-size:.94rem;color:var(--muted)">Đang tải lịch...</div>
+        <div id="scheduleSummary" style="font-size:.95rem;color:var(--muted)">Đang tải lịch...</div>
         <div class="clock" id="vnClock">--:--:--</div>
       </div>
 
@@ -470,20 +659,25 @@ footer{
   <section class="block" id="tinh-nang">
     <div class="container">
       <div class="block-head">
-        <div class="eyebrow">Hệ thống</div>
-        <h2>Điểm chính của máy chủ</h2>
+        <div>
+          <div class="eyebrow">Hệ thống</div>
+          <h2>Điểm chính của máy chủ</h2>
+        </div>
       </div>
 
       <div class="grid-3">
         <div class="card feat-item">
+          <div class="card-icon">🛡️</div>
           <h3>Bảo vệ vùng đất</h3>
           <p>Bảo vệ khu vực xây dựng rõ ràng, hạn chế tác động trái phép lên công trình.</p>
         </div>
         <div class="card feat-item">
+          <div class="card-icon">⚡</div>
           <h3>Vận hành ổn định</h3>
           <p>Hạn chế lag từ redstone, dọn vật phẩm rơi định kỳ và hỗ trợ khôi phục qua /abyss.</p>
         </div>
         <div class="card feat-item">
+          <div class="card-icon">🧩</div>
           <h3>Tiện ích gọn gàng</h3>
           <p>Thao tác nhanh gọn, dễ làm quen cho cả người chơi mới lẫn người chơi lâu năm.</p>
         </div>
@@ -495,8 +689,10 @@ footer{
   <section class="block" id="faq">
     <div class="container">
       <div class="block-head">
-        <div class="eyebrow">Hỏi đáp</div>
-        <h2>Câu hỏi thường gặp</h2>
+        <div>
+          <div class="eyebrow">Hỏi đáp</div>
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
       </div>
 
       <div class="faq">
@@ -527,11 +723,19 @@ footer{
   </div>
 </footer>
 
+<!-- LIGHTBOX MODAL CÓ NÚT CHUYỂN ẢNH -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-card">
-    <img id="modalImg" src="" alt="Xem ảnh">
+    <div class="modal-stage">
+      <button type="button" class="modal-nav modal-prev" onclick="stepModal(-1)" aria-label="Ảnh trước">‹</button>
+      <img id="modalImg" src="" alt="Xem ảnh">
+      <button type="button" class="modal-nav modal-next" onclick="stepModal(1)" aria-label="Ảnh tiếp">›</button>
+    </div>
     <div class="modal-foot">
-      <span id="modalTitle">Banner</span>
+      <div>
+        <span id="modalTitle">Banner</span>
+        <span class="modal-count" id="modalCount">1 / 5</span>
+      </div>
       <button type="button" class="modal-close" onclick="closeModal()">Đóng</button>
     </div>
   </div>
@@ -540,6 +744,16 @@ footer{
 <div class="toast" id="toast"></div>
 
 <script>
+const GALLERY = [
+  { src: 'image.png',  title: 'Banner chính — Nam MC Survival (image.png)' },
+  { src: 'image2.png', title: 'Lobby Server (image2.png)' },
+  { src: 'image3.png', title: 'Công Trình (image3.png)' },
+  { src: 'image4.png', title: 'Khác (image4.png)' },
+  { src: 'image5.png', title: 'Khác (image5.png)' }
+];
+
+let currentIdx = 0;
+
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
 
@@ -556,19 +770,39 @@ function copyVal(text, msg) {
 function replaceMissing(img, file) {
   const box = document.createElement('div');
   box.className = 'img-missing';
-  box.innerHTML = `<span>Ảnh <code>${file}</code> chưa có trên thư mục</span>`;
+  box.innerHTML = `<span>Chưa tìm thấy ảnh <code>${file}</code></span><span style="font-size:.76rem;opacity:.75">Hãy đặt file cùng thư mục với index.html</span>`;
   img.replaceWith(box);
 }
 
-function openModal(src, title) {
-  document.getElementById('modalImg').src = src;
-  document.getElementById('modalTitle').textContent = title;
+function renderModal() {
+  const item = GALLERY[currentIdx];
+  document.getElementById('modalImg').src = item.src;
+  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalCount').textContent = `${currentIdx + 1} / ${GALLERY.length}`;
+}
+
+function openModal(index) {
+  currentIdx = index;
+  renderModal();
   document.getElementById('modal').classList.add('open');
 }
+
+function stepModal(dir) {
+  currentIdx = (currentIdx + dir + GALLERY.length) % GALLERY.length;
+  renderModal();
+}
+
 function closeModal() {
   document.getElementById('modal').classList.remove('open');
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.addEventListener('keydown', e => {
+  const open = document.getElementById('modal').classList.contains('open');
+  if (!open) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') stepModal(-1);
+  if (e.key === 'ArrowRight') stepModal(1);
+});
 
 const weekDays = [
   { d: 1, label: 'Thứ 2', open: true },
@@ -597,7 +831,7 @@ function tickSchedule() {
   if (active) {
     dot.className = 'status-dot';
     pillText.textContent = 'Đang mở cửa • 05:00 – 23:00';
-    sum.innerHTML = 'Trạng thái hiện tại: <strong style="color:var(--emerald)">Đang hoạt động</strong>';
+    sum.innerHTML = 'Trạng thái hiện tại: <strong style="color:var(--accent-2)">Đang hoạt động</strong>';
   } else {
     dot.className = 'status-dot off';
     pillText.textContent = 'Ngoài khung giờ • 05:00 – 23:00 (T2–T7)';
